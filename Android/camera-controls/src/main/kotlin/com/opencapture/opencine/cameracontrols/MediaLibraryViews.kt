@@ -132,7 +132,7 @@ fun MediaCategoryTab(tab: MediaLibraryTab, active: Boolean, fill: Boolean = fals
         }
     MonitorTab(active, { haptics.selection(); onClick() }, Modifier.then(if (fill) Modifier.fillMaxWidth() else Modifier),
         vertical = fill, separator = tab != MediaLibraryTab.entries.first(),
-        accessibilityLabel = "显示$label媒体") {
+        accessibilityLabel = "显示${label}媒体") {
         Row(Modifier.then(if (fill) Modifier.fillMaxWidth() else Modifier),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             // iOS category tabs carry no glyph.

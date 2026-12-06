@@ -4,7 +4,6 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -79,7 +78,7 @@ internal class MonitorOperatorSettingsInputs(
     val picture: MonitorOperatorPictureSettings,
     val sourceIdentity: Any? = null,
     /** App-owned tab content supplied after the Link tab. */
-    val watch: (@Composable ColumnScope.() -> Unit)? = null,
+    val watch: (@Composable () -> Unit)? = null,
     /** Each tab's scroll offset and where the open tab is scrolled to (A2-84). */
     val scrollOffsets: Map<MonitorSettingsTab, Int> = emptyMap(),
     val onScroll: (MonitorSettingsTab, Int) -> Unit = { _, _ -> },

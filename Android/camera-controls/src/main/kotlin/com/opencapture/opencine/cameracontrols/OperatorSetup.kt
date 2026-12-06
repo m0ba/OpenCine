@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -237,7 +236,7 @@ class OperatorSetupApp(
      */
     val liveStream: (@Composable () -> MonitorSettingsLiveStreamSource?)? = null,
     /** App-owned Watch Relay tab content, placed after Link. */
-    val watch: (@Composable ColumnScope.() -> Unit)? = null,
+    val watch: (@Composable () -> Unit)? = null,
 )
 
 fun toggledCleanPins(prefs: OperatorPreferenceStore, current: Set<String>, toolKey: String): Set<String> {

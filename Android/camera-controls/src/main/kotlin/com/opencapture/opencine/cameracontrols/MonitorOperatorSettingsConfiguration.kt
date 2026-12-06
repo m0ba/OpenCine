@@ -30,7 +30,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.key
 import androidx.compose.runtime.LaunchedEffect
@@ -339,7 +338,7 @@ public class MonitorOperatorSettingsConfiguration(
     /** Live streaming, when the app composes it: the card follows feed sharing on the Sharing tab. */
     public val liveStream: MonitorSettingsLiveStreamSource? = null,
     /** App-owned Watch Relay tab content, placed after Link. */
-    public val watch: (@Composable ColumnScope.() -> Unit)? = null,
+    public val watch: (@Composable () -> Unit)? = null,
 ) {
     /** Explicit tab lists keep their order; the default includes each supplied optional domain. */
     public val tabs: List<MonitorSettingsTab> =
@@ -368,7 +367,7 @@ public fun monitorSettingsTabs(
     account: MonitorSettingsAccountSource?, unconfiguredAccount: MonitorSettingsReadoutSource? = null,
     gyro: MonitorSettingsGyroSource? = null,
     liveStream: MonitorSettingsLiveStreamSource? = null,
-    watch: (@Composable ColumnScope.() -> Unit)? = null,
+    watch: (@Composable () -> Unit)? = null,
 ): List<MonitorSettingsTab> = MonitorSettingsTab.entries.filter {
     when (it) {
         MonitorSettingsTab.WATCH -> watch != null
