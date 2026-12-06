@@ -6104,7 +6104,7 @@ class PocketCameraSession(
 
     private suspend fun readWifiString(name: String, set: Int, cmd: Int, send: () -> Unit): String {
         val deadline = SystemClock.elapsedRealtime() + 30_000
-        var last = "couldn't read the camera's Wi-Fi credentials"
+        var last = "无法读取相机的 Wi-Fi 凭据"
         var attempt = 0
         while (SystemClock.elapsedRealtime() < deadline) {
             attempt += 1
@@ -6114,9 +6114,9 @@ class PocketCameraSession(
                 val frame = waitFrame(set, cmd, 6_000)
                 val value = DjiNative.unpackStatusString(frame.payload).orEmpty()
                 if (value.isNotEmpty()) return value
-                last = "$name came back empty (camera AP not up yet)"
+                last = "$name 读取为空（相机热点可能尚未启动）"
             } catch (_: Exception) {
-                last = "$name timed out: camera didn't reply (AP still coming up?)"
+                last = "$name 读取超时：相机未响应（热点可能仍在启动）"
             }
             delay(400)
         }
