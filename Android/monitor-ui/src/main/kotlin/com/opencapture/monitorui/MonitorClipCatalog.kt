@@ -230,9 +230,9 @@ fun MonitorCatalogDisplayControls(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(2.dp),
         ) {
-            CatalogLayoutCell(MonitorIcon.LAYOUT_GRID, "Grid view", "monitor.media.layout.grid",
+            CatalogLayoutCell(MonitorIcon.LAYOUT_GRID, "网格视图", "monitor.media.layout.grid",
                 selected = !list, onClick = { onList(false) })
-            CatalogLayoutCell(MonitorIcon.MENU, "List view", "monitor.media.layout.list",
+            CatalogLayoutCell(MonitorIcon.MENU, "列表视图", "monitor.media.layout.list",
                 selected = list, onClick = { onList(true) })
         }
         Row(
@@ -246,7 +246,11 @@ fun MonitorCatalogDisplayControls(
                     .background(if (selected) Color.White.copy(alpha = .14f) else Color.Transparent)
                     .combinedClickable(role = Role.Button, onClick = { onThumbnailSize(size) })
                     .semantics {
-                        contentDescription = "${size.name.lowercase().replaceFirstChar { it.uppercase() }} thumbnails"
+                        contentDescription = when (size) {
+                            MonitorThumbnailSize.SMALL -> "小缩略图"
+                            MonitorThumbnailSize.MEDIUM -> "中缩略图"
+                            MonitorThumbnailSize.LARGE -> "大缩略图"
+                        }
                         this.selected = selected
                     },
                     contentAlignment = Alignment.Center) {
@@ -290,7 +294,7 @@ fun MonitorCatalogHeader(title: String, subtitle: String, compact: Boolean, sort
             Row(Modifier.height(34.dp).clip(RoundedCornerShape(8.dp)).background(MonitorPalette.tile)
                 .combinedClickable(role = Role.Button, onClick = onSort).padding(horizontal = 9.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                MonitorIcon(MonitorIcon.ARROW_UP_DOWN, "Sort clips", Modifier.size(12.dp), MonitorPalette.muted)
+                MonitorIcon(MonitorIcon.ARROW_UP_DOWN, "排序片段", Modifier.size(12.dp), MonitorPalette.muted)
                 Text(sort, style = MonitorTypography.text(10.5f, FontWeight.Medium), color = MonitorPalette.muted)
             }
             Row(
