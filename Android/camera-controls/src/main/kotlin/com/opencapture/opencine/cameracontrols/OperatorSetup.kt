@@ -333,19 +333,19 @@ private fun operatorSetupConfiguration(
         brand = app.wordmark, isLive = isLive, phase = phaseLabel, close = onClose, disconnect = model::disconnect,
         feedback = feedback,
         link = MonitorSettingsLinkSource(
-            transport = if (isLive) "BLE + Wi-Fi active" else "Not connected", transportHelp = app.help.CURRENT_TRANSPORT,
-            phase = phaseLabel, phaseHelp = app.help.PHASE, healthTitle = "Link Health",
+            transport = if (isLive) "BLE + Wi-Fi 已连接" else "未连接", transportHelp = app.help.CURRENT_TRANSPORT,
+            phase = phaseLabel, phaseHelp = app.help.PHASE, healthTitle = "链路健康",
             healthCaption = OperatorLinkHealth.caption(isLive, bars), score = OperatorLinkHealth.score(bars),
-            processingTitle = "Processing",
-            processingChoices = if (app.upscalers.size > 1) listOf(MonitorSettingsChoiceSource("Feed Upscaler",
+            processingTitle = "处理",
+            processingChoices = if (app.upscalers.size > 1) listOf(MonitorSettingsChoiceSource("画面放大",
                 app.help.FEED_UPSCALER, app.upscalers.map { MonitorDisplayChoice(it, it) }, upscaler,
                 select = { label -> upscaler = label; app.setUpscaler(context, label) }, segmented = true)) else emptyList(),
             network = state.network, networkHelp = app.help.CAMERA_WIFI,
             savedCameras = monitorSavedCameraSummaries(saved), savedCamerasHelp = app.help.SAVED_CAMERAS,
         ),
         sharing = null,
-        sharingSubtitle = liveStream?.let { "Live streaming to a service." },
-        sharingRail = liveStream?.let { "Live stream" },
+        sharingSubtitle = liveStream?.let { "正在向直播服务推流。" },
+        sharingRail = liveStream?.let { "直播" },
         liveStream = liveStream,
         controls = MonitorSettingsControlsSource(
             model.recordConfirmationEnabled, model::updateRecordConfirmationEnabled,
@@ -383,7 +383,7 @@ private fun operatorSetupConfiguration(
                         model.gimbalGamepad.noteStickSelectionChanged(model)
                     }
                 },
-                controllerStatus = if (model.gamepadConnected) "Connected" else "Not connected",
+                controllerStatus = if (model.gamepadConnected) "已连接" else "未连接",
                 controllerHelp = app.help.GAMEPAD,
             ),
         ),
@@ -405,6 +405,7 @@ private fun operatorSetupConfiguration(
         information = MonitorSettingsInformationSource(information.theme, information.protocol, information.version,
             information.themeHelp, information.protocolHelp, information.versionHelp),
         cameraPresets = app.cameraPresets,
+        watch = app.watch,
     )
 }
 

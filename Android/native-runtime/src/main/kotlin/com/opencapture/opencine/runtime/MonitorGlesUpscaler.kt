@@ -9,8 +9,8 @@ package com.opencapture.opencine.runtime
  * iOS hides unsupported options. Do not reconstruct log RGB and then cube.
  */
 enum class MonitorGlesUpscaler(val label: String) {
-    OFF("Off"),
-    FAST("Fast"),
+    OFF("关闭"),
+    FAST("快速"),
     ;
 
     companion object {
@@ -20,7 +20,8 @@ enum class MonitorGlesUpscaler(val label: String) {
             if (raw.isNullOrBlank()) return FAST
             entries.firstOrNull { it.label.equals(raw, ignoreCase = true) }?.let { return it }
             return when (raw) {
-                "Lanczos" -> FAST
+                "Off" -> OFF
+                "Fast", "Lanczos" -> FAST
                 "MetalFX", "Quality", "Super Res", "AI" -> FAST
                 else -> FAST
             }
