@@ -89,7 +89,7 @@ object MonitorConnectProgress {
     /** One caption at a time: the active step and its detail. */
     fun caption(steps: List<MonitorConnectStep>): String {
         val step = steps.firstOrNull { it.state == MonitorConnectStep.State.ACTIVE }
-            ?: steps.lastOrNull { it.state == MonitorConnectStep.State.DONE } ?: return "Connecting"
+            ?: steps.lastOrNull { it.state == MonitorConnectStep.State.DONE } ?: return "连接中"
         return if (step.detail.isEmpty()) step.title else "${step.title} · ${step.detail}"
     }
 
@@ -147,13 +147,13 @@ internal fun MonitorSetupChips(
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                     if (onRenameSetup != null) {
                         DropdownMenuItem(
-                            text = { Text("Rename setup") }, enabled = enabled,
+                            text = { Text("重命名连接") }, enabled = enabled,
                             onClick = { menu = false; if (enabled) onRenameSetup(setup) },
                         )
                     }
                     if (setup.canForget && onForgetSetup != null) {
                         DropdownMenuItem(
-                            text = { Text("Forget ${setup.title} setup", color = MonitorPalette.recording) }, enabled = enabled,
+                            text = { Text("删除${setup.title}连接", color = MonitorPalette.recording) }, enabled = enabled,
                             onClick = { menu = false; if (enabled) onForgetSetup(setup) },
                         )
                     }
@@ -182,7 +182,7 @@ internal fun MonitorSetupChips(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     MonitorIcon(MonitorIcon.PLUS, null, Modifier.size(11.dp), tint = MonitorPalette.muted)
-                    Text("Add setup", color = MonitorPalette.muted, style = MonitorTypography.text(11f, FontWeight.SemiBold))
+                    Text("添加连接", color = MonitorPalette.muted, style = MonitorTypography.text(11f, FontWeight.SemiBold))
                 }
             }
         }
