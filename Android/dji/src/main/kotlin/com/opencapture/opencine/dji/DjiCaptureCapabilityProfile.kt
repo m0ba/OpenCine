@@ -129,9 +129,9 @@ object DjiCaptureCapabilityProfile {
         val modes = CameraCommands.shootingModeCarousel(model.name)
         val labels = CameraLabelProfile(
             shootingModeLabels = if (CameraModel.looksLikePocket3(model.name))
-                mapOf(CameraCommands.SHOOT_SUPER_NIGHT to "Low-Light") else emptyMap(),
+                mapOf(CameraCommands.SHOOT_SUPER_NIGHT to "暗光视频") else emptyMap(),
             colorModeLabels = if (model.family == "nano") mapOf(
-                CameraCommands.COLOR_NORMAL to "Normal 8-bit",
+                CameraCommands.COLOR_NORMAL to "标准 8-bit",
                 CameraCommands.COLOR_DLOG_M to "D-Log M 10-bit")
                 else if (model.family == "pocket") mapOf(CameraCommands.COLOR_DLOG_M to "D-Log M")
                 else emptyMap(),

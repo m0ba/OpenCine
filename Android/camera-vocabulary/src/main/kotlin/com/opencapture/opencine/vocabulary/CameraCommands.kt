@@ -110,13 +110,13 @@ object CameraCommands {
         profile: CameraLabelProfile = CameraLabelProfile.standard,
     ): String? =
         profile.shootingModeLabels[raw] ?: when (raw) {
-            SHOOT_SLOWMO -> "SlowMo"
-            SHOOT_VIDEO -> "Video"
-            SHOOT_TIMELAPSE -> "TimeLapse"
-            SHOOT_PHOTO, SHOOT_PHOTO_POCKET4 -> "Photo"
-            SHOOT_LIVE_PHOTO -> "Live Photo"
-            SHOOT_HYPERLAPSE -> "HyperLapse"
-            SHOOT_SUPER_NIGHT -> "SuperNight"
+            SHOOT_SLOWMO -> "慢动作"
+            SHOOT_VIDEO -> "视频"
+            SHOOT_TIMELAPSE -> "延时摄影"
+            SHOOT_PHOTO, SHOOT_PHOTO_POCKET4 -> "照片"
+            SHOOT_LIVE_PHOTO -> "实况照片"
+            SHOOT_HYPERLAPSE -> "移动延时"
+            SHOOT_SUPER_NIGHT -> "超级夜景"
             else -> null
         }
 
@@ -409,14 +409,14 @@ object CameraCommands {
     /** [profile] carries the session's own names (for example Standard for Normal). */
     fun colorLabel(mode: Int, family: String = "pocket", profile: CameraLabelProfile = CameraLabelProfile.standard): String =
         profile.colorModeLabels[mode] ?: when (mode) {
-            COLOR_NORMAL -> "Normal"
+            COLOR_NORMAL -> "标准"
             COLOR_HDR -> "HDR"
             COLOR_DLOG -> "D-Log"
             COLOR_DLOG2 -> "D-Log2"
-            COLOR_NORMAL10 -> "Normal 10-bit"
+            COLOR_NORMAL10 -> "标准 10-bit"
             COLOR_DLOG_M -> "D-Log M"
             COLOR_ILOG -> "I-Log"
-            COLOR_DOLBY_VISION -> "Dolby Vision"
+            COLOR_DOLBY_VISION -> "杜比视界"
             else -> "—"
         }
 
@@ -429,7 +429,7 @@ object CameraCommands {
 
     fun isoLabel(index: Int): String =
         when (index) {
-            0x00 -> "Auto"
+            0x00 -> "自动"
             0x03 -> "100"
             0x04 -> "200"
             0x05 -> "400"
@@ -522,7 +522,7 @@ object CameraCommands {
     fun isoChoices(colorMode: Int): List<Pair<Int, String>> {
         val all =
             listOf(
-                0x00 to "Auto",
+                0x00 to "自动",
                 0x03 to "100",
                 0x04 to "200",
                 0x05 to "400",
