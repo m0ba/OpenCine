@@ -37,12 +37,12 @@ object OperatorLinkHealth {
     fun score(bars: Int): Int = MonitorLinkHealth.score(bars)
 
     fun caption(isLive: Boolean, bars: Int): String {
-        if (!isLive) return "No live path."
-        if (bars <= 0) return "Waiting for the link."
+        if (!isLive) return "无实时链路。"
+        if (bars <= 0) return "等待链路。"
         return when (MonitorLinkHealth.band(score(bars))) {
-            MonitorLinkHealth.Band.STABLE -> "Link is clean. · Stable"
-            MonitorLinkHealth.Band.WATCH -> "Some loss on the link. · Watch"
-            MonitorLinkHealth.Band.POOR -> "Link is weak. · Poor"
+            MonitorLinkHealth.Band.STABLE -> "链路正常 · 稳定"
+            MonitorLinkHealth.Band.WATCH -> "链路有丢包 · 注意"
+            MonitorLinkHealth.Band.POOR -> "链路较弱 · 较差"
         }
     }
 
@@ -70,17 +70,17 @@ object OperatorLinkHealth {
 
 fun connectionPhaseLabel(phase: ConnectionPhase, failure: String?): String =
     when (phase) {
-        ConnectionPhase.IDLE -> "Idle"
-        ConnectionPhase.SCANNING -> "Scanning for camera…"
-        ConnectionPhase.CONNECTING_GATT -> "Connecting (Bluetooth)…"
-        ConnectionPhase.PAIRING -> "Pairing…"
-        ConnectionPhase.AWAITING_APPROVAL -> "Approve on the camera screen"
-        ConnectionPhase.READING_WIFI_CREDS -> "Reading Wi-Fi credentials…"
-        ConnectionPhase.JOINING_WIFI -> "Joining camera Wi-Fi…"
-        ConnectionPhase.OPENING_DATALINK -> "Opening datalink…"
-        ConnectionPhase.LIVE -> "Connected"
+        ConnectionPhase.IDLE -> "空闲"
+        ConnectionPhase.SCANNING -> "正在扫描相机…"
+        ConnectionPhase.CONNECTING_GATT -> "蓝牙连接中…"
+        ConnectionPhase.PAIRING -> "配对中…"
+        ConnectionPhase.AWAITING_APPROVAL -> "请在相机屏幕上确认"
+        ConnectionPhase.READING_WIFI_CREDS -> "正在读取 Wi-Fi 信息…"
+        ConnectionPhase.JOINING_WIFI -> "正在连接相机 Wi-Fi…"
+        ConnectionPhase.OPENING_DATALINK -> "正在打开数据链路…"
+        ConnectionPhase.LIVE -> "已连接"
         ConnectionPhase.FAILED ->
-            if (failure.isNullOrBlank()) "Failed" else "Failed: $failure"
+            if (failure.isNullOrBlank()) "失败" else "Failed: $failure"
     }
 
 /** The assists a clean view can keep pinned, by stored key. */

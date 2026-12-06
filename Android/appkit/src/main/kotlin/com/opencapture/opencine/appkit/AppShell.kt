@@ -17,8 +17,8 @@ import androidx.compose.ui.unit.dp
 /** What the shared root shows of the app's brand (Swift `ShellBrand`). Values only. */
 public data class ShellBrand(
     public val name: String,
-    /** How nearby cameras are found, under NEARBY ("announcing over Bluetooth"). */
-    public val nearbyNote: String = "announcing over Bluetooth",
+    /** How nearby cameras are found, under NEARBY ("正在通过蓝牙发现"). */
+    public val nearbyNote: String = "正在通过蓝牙发现",
     /** Superseded by the integration's [com.opencapture.opencine.core.IntegrationPresentation.namesSetups]; `false` still hides Rename setup. */
     @Deprecated("Integrations declare it: IntegrationPresentation.namesSetups")
     public val renamesSetups: Boolean = true,
