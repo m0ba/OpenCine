@@ -80,31 +80,31 @@ fun connectionPhaseLabel(phase: ConnectionPhase, failure: String?): String =
         ConnectionPhase.OPENING_DATALINK -> "正在打开数据链路…"
         ConnectionPhase.LIVE -> "已连接"
         ConnectionPhase.FAILED ->
-            if (failure.isNullOrBlank()) "失败" else "Failed: $failure"
+            if (failure.isNullOrBlank()) "失败" else "失败：$failure"
     }
 
 /** The assists a clean view can keep pinned, by stored key. */
 enum class CleanPinTool(val key: String, val title: String) {
     LUT("LUT", "LUT"),
-    PEAKING("PEAK", "Peaking"),
-    FALSE_COLOR("FALSE", "False Color"),
-    ZEBRA("ZEBRA", "Zebra"),
-    WAVEFORM("WAVE", "Waveform"),
-    PARADE("PARADE", "Parade"),
-    HISTOGRAM("HISTO", "Histogram"),
-    VECTORSCOPE("VECTOR", "Vectorscope"),
-    TRAFFIC_LIGHTS("LIGHTS", "Traffic Lights"),
-    ND("ND", "ND Suggestion"),
-    GUIDES("GUIDES", "Guides"),
-    GRID("GRID", "Grid"),
-    CROSSHAIR("CROSS", "Crosshair"),
-    DESQUEEZE("DESQ", "Anamorphic Desqueeze"),
-    MIRROR("MIRROR", "Mirror"),
-    AUDIO("AUDIO", "Audio Levels"),
+    PEAKING("PEAK", "峰值对焦"),
+    FALSE_COLOR("FALSE", "伪色"),
+    ZEBRA("ZEBRA", "斑马纹"),
+    WAVEFORM("WAVE", "波形"),
+    PARADE("PARADE", "RGB 波形"),
+    HISTOGRAM("HISTO", "直方图"),
+    VECTORSCOPE("VECTOR", "矢量示波器"),
+    TRAFFIC_LIGHTS("LIGHTS", "交通灯"),
+    ND("ND", "ND 建议"),
+    GUIDES("GUIDES", "参考线"),
+    GRID("GRID", "网格"),
+    CROSSHAIR("CROSS", "十字线"),
+    DESQUEEZE("DESQ", "变形宽银幕还原"),
+    MIRROR("MIRROR", "镜像"),
+    AUDIO("AUDIO", "音频电平"),
 }
 
 /** The cache size line: the shared decimal byte label, "Empty" for nothing cached. */
-fun formatCacheSize(bytes: Long): String = if (bytes <= 0L) "Empty" else MediaClipFormatting.byteLabel(bytes)
+fun formatCacheSize(bytes: Long): String = if (bytes <= 0L) "空" else MediaClipFormatting.byteLabel(bytes)
 
 fun formatAppVersion(versionName: String, versionCode: Long): String = "$versionName ($versionCode)"
 
