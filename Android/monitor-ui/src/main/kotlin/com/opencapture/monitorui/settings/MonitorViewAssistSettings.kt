@@ -174,10 +174,10 @@ private fun AssistSettingsCard(section: MonitorAssistSettingsSection): Unit {
         MonitorAssistTool.VECTOR -> "vectorscope"
         MonitorAssistTool.PEAK -> "peaking"
         MonitorAssistTool.LIGHTS -> "trafficLights"
-        else -> error("No settings menu for ${section.tool}")
+        else -> error("${section.tool} 没有设置菜单")
     }
     Column(Modifier.testTag("settings.assist.$tag")) {
-        MonitorSettingsRowCard(title = if (section.tool == MonitorAssistTool.PARADE) "Parade" else section.tool.title,
+        MonitorSettingsRowCard(title = if (section.tool == MonitorAssistTool.PARADE) "RGB 波形" else section.tool.title,
             onReset = section.reset) { section.Menu() }
     }
 }

@@ -37,10 +37,10 @@ object LiveZebra {
 
 object MirrorAssist {
     const val EXPLANATION =
-        "Flips the monitor for a camera pointed back at you or mounted upside down. " +
-            "The recording and the scopes are never mirrored."
-    const val HORIZONTAL_HELP = "Left-to-right, for a camera pointed back at you."
-    const val VERTICAL_HELP = "Top-to-bottom, for an underslung mount. Both on turns it 180°."
+        "将监看画面翻转，适合镜头朝向自己或相机倒装的场景。" +
+            "录制文件和示波器不会被镜像。"
+    const val HORIZONTAL_HELP = "左右翻转，适合镜头朝向自己。"
+    const val VERTICAL_HELP = "上下翻转，适合倒装；两者同时开启即旋转 180°。"
 
     fun feedScaleX(mirrored: Boolean, squeeze: Float = 1f): Float = if (mirrored) -squeeze else squeeze
 }
@@ -48,7 +48,7 @@ object MirrorAssist {
 object AudioAssist {
     const val PANEL_WIDTH_DP = 28f
     const val PANEL_HEIGHT_DP = 168f
-    const val HELP = "Meters the camera's audio. Available while live view is up."
+    const val HELP = "显示相机音频电平，仅在实时监看时可用。"
     const val FLOOR_DB = -60.0
     const val YELLOW_FROM_DB = -18.0
     const val RED_FROM_DB = -6.0
@@ -106,18 +106,18 @@ object WaveformAxis {
 }
 
 object HistogramAssist {
-    const val PANEL_TITLE = "Histo"
+    const val PANEL_TITLE = "直方图"
     const val CHIP = "RGBL"
     const val CLIP_ZONE_IRE = 95.0
     const val TRAFFIC_LAMP_WIDTH = 7.5f
     const val TRAFFIC_LAMP_HEIGHT = 15f
     const val TRAFFIC_OUTER_PAD = 6f
     const val TRAFFIC_LINE_GAP = 4f
-    const val TRAFFIC_LIGHTS_TITLE = "Traffic Lights"
-    const val TRAFFIC_LIGHTS_HELP = "Show small RGB edge blocks for crushed and clipped channels. Clip lights from about a third of a stop under the camera's clip, the same point zebra 100% and CineStop use."
-    const val COMPENSATION_TITLE = "Crush/Clip Compensation"
+    const val TRAFFIC_LIGHTS_TITLE = "信号灯"
+    const val TRAFFIC_LIGHTS_HELP = "以小色块显示各 RGB 通道的暗部压缩和过曝情况。过曝提示约在相机削波点下方三分之一档触发，与 100% 斑马纹和电影档使用相同阈值。"
+    const val COMPENSATION_TITLE = "暗部/高光补偿"
     const val COMPENSATION_HELP =
-        "Stops of crush/clip tolerance before a traffic light glows. Shared with the goal-post meter."
+        "设置信号灯亮起前的暗部压缩/高光过曝容差档位，与直方图信号灯共用该设置。"
 
     val trafficGutter: Float
         get() = TRAFFIC_OUTER_PAD + TRAFFIC_LAMP_WIDTH + TRAFFIC_LINE_GAP

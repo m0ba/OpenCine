@@ -20,11 +20,11 @@ public fun MonitorSupportSettings(
     automaticReports: Boolean? = null, available: Boolean = false, automaticHelp: String = "", unavailableHelp: String = "",
     onAutomaticReports: ((Boolean) -> Unit)? = null, report: () -> Unit, privacy: (() -> Unit)? = null,
     status: MonitorReportStatus? = null, discard: (() -> Unit)? = null, feedback: () -> Unit = {},
-    reportTitle: String = "Report a problem",
-    reportHelp: String = "Tell us what happened in the app. Choose whether to include technical details and an email for a reply.",
-    reportActionTitle: String = "Open", actions: List<MonitorSupportAction> = emptyList(),
+    reportTitle: String = "报告问题",
+    reportHelp: String = "请描述应用中出现的问题，并选择是否附带技术信息和用于回复的邮箱。",
+    reportActionTitle: String = "打开", actions: List<MonitorSupportAction> = emptyList(),
 ) {
-    MonitorSettingsRowCard(title = "Help & Feedback") {
+    MonitorSettingsRowCard(title = "帮助与反馈") {
         MonitorSettingsInlineRow(reportTitle, reportHelp, showTopDivider = false) {
             MonitorSettingsActionPill(reportActionTitle, onClick = report,
                 modifier = Modifier.testTag("support.report.open").semantics { contentDescription = reportTitle })
@@ -36,28 +36,28 @@ public fun MonitorSupportSettings(
             }
         }
         if (status != null) {
-            MonitorSettingsInlineRow("Report status", status.detail) { MonitorSettingsValueText(status.label) }
+            MonitorSettingsInlineRow("报告状态", status.detail) { MonitorSettingsValueText(status.label) }
             status.id?.let { id ->
-                MonitorSettingsInlineRow("Report ID", "Use this ID if you follow up.") { MonitorSettingsValueText(id) }
+                MonitorSettingsInlineRow("报告编号", "后续查询时请提供此编号。") { MonitorSettingsValueText(id) }
             }
             if (discard != null) {
-                MonitorSettingsInlineRow("Queued report", "Remove the unsent report from this phone.") {
-                    MonitorSettingsActionPill("Discard", onClick = discard)
+                MonitorSettingsInlineRow("待发送报告", "从手机中移除尚未发送的报告。") {
+                    MonitorSettingsActionPill("舍弃", onClick = discard)
                 }
             }
         }
         if (automaticReports != null) {
             if (available && onAutomaticReports != null) {
-                MonitorSettingsSwitchInlineRow("Automatic error reports", automaticReports, automaticHelp) {
+                MonitorSettingsSwitchInlineRow("自动错误报告", automaticReports, automaticHelp) {
                     feedback(); onAutomaticReports(!automaticReports)
                 }
             } else {
-                MonitorSettingsInlineRow("Automatic error reports", unavailableHelp) { MonitorSettingsValueText("Off") }
+                MonitorSettingsInlineRow("自动错误报告", unavailableHelp) { MonitorSettingsValueText("关") }
             }
         }
         privacy?.let { action ->
-            MonitorSettingsInlineRow("Reporting Privacy", "What reports contain, retention, and how to request deletion.") {
-                MonitorSettingsActionPill("Read", onClick = action)
+            MonitorSettingsInlineRow("报告隐私说明", "了解报告包含的内容、保存期限以及如何申请删除。") {
+                MonitorSettingsActionPill("查看", onClick = action)
             }
         }
     }
@@ -68,12 +68,12 @@ public fun MonitorDiagnosticSettings(
     expanded: Boolean, onExpanded: (Boolean) -> Unit, deleteHelp: String,
     save: () -> Unit, delete: () -> Unit,
 ) {
-    MonitorSettingsGroupCard(title = "Diagnostic options", caption = "Save or remove reports on this phone",
+    MonitorSettingsGroupCard(title = "诊断选项", caption = "在本机保存或删除报告",
         expanded = expanded, onExpandToggle = { onExpanded(!expanded) }) {
-        MonitorSettingsInlineRow("Save diagnostic report", "Keep a copy or share it with support.",
-            showTopDivider = false) { MonitorSettingsActionPill("Save", onClick = save) }
-        MonitorSettingsInlineRow("Delete saved feed reports", deleteHelp) {
-            MonitorSettingsActionPill("Delete", onClick = delete)
+        MonitorSettingsInlineRow("保存诊断报告", "保留副本或发送给支持人员。",
+            showTopDivider = false) { MonitorSettingsActionPill("保存", onClick = save) }
+        MonitorSettingsInlineRow("删除已保存的画面报告", deleteHelp) {
+            MonitorSettingsActionPill("删除", onClick = delete)
         }
     }
 }

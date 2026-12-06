@@ -345,7 +345,7 @@ fun MonitorCameraCard(
                     text = if (busy) "取消" else actionTitle,
                     primary = primary && !busy,
                     enabled = if (busy) onCancel != null else enabled,
-                    contentDescription = if (busy) "Cancel connecting to $title" else "$actionTitle $title",
+                    contentDescription = if (busy) "取消连接到 $title" else "$actionTitle $title",
                     onClick = { if (busy) onCancel?.invoke() else onOpen() },
                 )
             }

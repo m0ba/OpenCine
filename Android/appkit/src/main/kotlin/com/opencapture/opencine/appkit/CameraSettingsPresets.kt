@@ -21,20 +21,20 @@ import com.opencapture.opencine.core.UnavailableReason
 
 /** Operator copy for exposure and white balance presets. Swift twin: `CameraSettingsPresetCopy`. */
 public object CameraSettingsPresetCopy {
-    public const val TITLE: String = "Camera presets"
+    public const val TITLE: String = "相机预设"
     public const val HELP: String =
-        "Save this camera's exposure and white balance, then recall them later. A recall sets only what the connected camera offers."
-    public const val CONNECT_FIRST: String = "Connect a camera to save or recall its presets."
-    public const val NOTHING_TO_SAVE: String = "This camera reports no exposure or white balance it can set right now."
-    public const val EMPTY: String = "No presets saved for this camera model yet."
+        "保存当前相机的曝光和白平衡，之后可快速调用。调用时只会应用当前相机支持的参数。"
+    public const val CONNECT_FIRST: String = "连接相机后才能保存或调用预设。"
+    public const val NOTHING_TO_SAVE: String = "当前相机没有可保存的曝光或白平衡参数。"
+    public const val EMPTY: String = "此相机型号尚未保存任何预设。"
 
     public fun title(key: SettingKey): String = when (key) {
         SettingKey.ISO -> "ISO"
-        SettingKey.SHUTTER -> "Shutter"
-        SettingKey.APERTURE -> "Aperture"
+        SettingKey.SHUTTER -> "快门"
+        SettingKey.APERTURE -> "光圈"
         SettingKey.EXPOSURE_COMPENSATION -> "EV"
-        SettingKey.WHITE_BALANCE -> "White balance"
-        SettingKey.WHITE_BALANCE_TINT -> "Tint"
+        SettingKey.WHITE_BALANCE -> "白平衡"
+        SettingKey.WHITE_BALANCE_TINT -> "色调"
         else -> key.name
     }
 
@@ -59,37 +59,37 @@ public object CameraSettingsPresetCopy {
     }
 
     public fun skip(skip: CameraSettingsPresetSkip): String = when (skip) {
-        CameraSettingsPresetSkip.Unsupported -> "not offered by this camera"
-        CameraSettingsPresetSkip.ReadOnly -> "read-only on this camera"
-        CameraSettingsPresetSkip.OutOfDomain -> "value not offered by this camera"
+        CameraSettingsPresetSkip.Unsupported -> "当前相机不支持"
+        CameraSettingsPresetSkip.ReadOnly -> "当前相机只读"
+        CameraSettingsPresetSkip.OutOfDomain -> "当前相机不支持该值"
         is CameraSettingsPresetSkip.Unavailable -> when (val reason = skip.reason) {
-            UnavailableReason.Mode -> "not available in this mode"
-            UnavailableReason.RecordingActive -> "not available while recording"
-            is UnavailableReason.OtherSetting -> "needs ${title(reason.key)} first"
-            else -> "not available right now"
+            UnavailableReason.Mode -> "当前模式不可用"
+            UnavailableReason.RecordingActive -> "录制时不可用"
+            is UnavailableReason.OtherSetting -> "请先设置 ${title(reason.key)}"
+            else -> "当前不可用"
         }
     }
 
     public fun failure(stage: CommandStage): String = when (stage) {
         is CommandStage.Rejected -> when (stage.rejection) {
-            CommandRejection.CameraRefused -> "refused by the camera"
+            CommandRejection.CameraRefused -> "相机拒绝"
             CommandRejection.SessionClosed, CommandRejection.NotConnected, CommandRejection.WrongSession ->
-                "camera not connected"
-            CommandRejection.NoAuthority, CommandRejection.AuthorityExpired -> "no control of the camera"
-            else -> "not sent"
+                "相机未连接"
+            CommandRejection.NoAuthority, CommandRejection.AuthorityExpired -> "没有相机控制权限"
+            else -> "未发送"
         }
         is CommandStage.Failed -> when (stage.failure) {
-            CommandFailure.NOT_APPLIED -> "not applied by the camera"
-            CommandFailure.SUPERSEDED -> "replaced by a newer change"
-            CommandFailure.NOT_SENT -> "not sent"
+            CommandFailure.NOT_APPLIED -> "相机未应用"
+            CommandFailure.SUPERSEDED -> "已被更新的设置替换"
+            CommandFailure.NOT_SENT -> "未发送"
         }
-        CommandStage.OutcomeUnknown -> "link dropped before it confirmed"
-        else -> "not confirmed by the camera"
+        CommandStage.OutcomeUnknown -> "确认前连接中断"
+        else -> "相机未确认"
     }
 
     /** The operator's one-line result: what was recalled, what the camera skipped and what failed. */
     public fun result(recall: CameraSettingsPresetRecall): String {
-        var text = "Recalled ${recall.name}."
+        var text = "已调用 ${recall.name}。"
         val skipped = recall.skipped.map { (key, skip) -> "${title(key)} (${skip(skip)})" }
         if (skipped.isNotEmpty()) text += " Skipped: ${skipped.joinToString(", ")}."
         val failed = recall.failed.map { (key, stage) -> "${title(key)} (${failure(stage)})" }
@@ -185,7 +185,7 @@ public class CameraSettingsPresetsModel(
         get() = scope != null && shell.control.state.value.snapshot?.connection == ConnectionState.Ready && !recalling
 
     /** The name a new preset gets when the operator leaves it empty. */
-    public val suggestedName: String get() = "Preset ${presets.size + 1}"
+    public val suggestedName: String get() = "预设 ${presets.size + 1}"
 
     /** Saves the camera's current values under [name] (trimmed; empty takes [suggestedName]). */
     public fun save(name: String): CameraSettingsPreset? {
@@ -195,7 +195,7 @@ public class CameraSettingsPresetsModel(
         val preset = snapshot?.let { CameraSettingsPreset.capture(chosen, it) }
             ?: run { message = CameraSettingsPresetCopy.NOTHING_TO_SAVE; return null }
         store.save(preset, scope)
-        message = "Saved $chosen: ${CameraSettingsPresetCopy.summary(preset)}."
+        message = "已保存 $chosen：${CameraSettingsPresetCopy.summary(preset)}。"
         return preset
     }
 
@@ -210,7 +210,7 @@ public class CameraSettingsPresetsModel(
         if (recalling) return null
         if (!canRecall) { message = CameraSettingsPresetCopy.CONNECT_FIRST; return null }
         recalling = true
-        message = "Recalling ${preset.name}..."
+        message = "正在调用 ${preset.name}…"
         val result = try {
             shell.control.recall(preset, admission())
         } finally {

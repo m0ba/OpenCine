@@ -268,22 +268,22 @@ private fun PeakingOptions(state: MonitorAssistState, host: AssistHost) {
 private fun FalseColorOptions(state: MonitorAssistState, transfer: MonitorTransfer, host: AssistHost) {
     val haptics = LocalOperatorHaptics.current
     val scaleHelp =
-            "The camera color mode selects D-Log, D-Log2, D-Log M, Rec.709, or HLG automatically. " +
-                "CineStop paints five stops around 18% gray: dark green −2, yellow-green −1, gray, " +
-                "pink +1 skin, yellow +2 upper skin, red clip, violet crush, flat gray elsewhere. " +
-                "Video paints video-level IRE stripes over " +
-                "luminance grayscale. IRE paints " +
-                "six video-level zones over luminance grayscale. Limits " +
-                "paints only shadow and highlight warnings." +
-                " D-Log M uses a direct 0–100 signal scale. Its gray guide and CineStop stops are " +
-                "Pocket 3 estimates, not calibrated sensor limits. Use IRE on other D-Log M cameras."
+            "相机会根据色彩模式自动选择 D-Log、D-Log2、D-Log M、Rec.709 或 HLG。" +
+                "电影档以 18% 灰为中心绘制五个曝光档：暗绿 −2、黄绿 −1、灰色、" +
+                "粉色 +1（肤色）、黄色 +2（肤色上限）、红色过曝、紫色暗部压缩，其余区域为平灰。" +
+                "视频档在亮度灰阶上绘制视频级 IRE 条纹。" +
+                "IRE 档在亮度灰阶上绘制" +
+                "六个视频级区域。限幅档" +
+                "仅绘制阴影和高光警告。" +
+                " D-Log M 使用直接 0–100 信号标尺，其灰点参考和电影档曝光档位为" +
+                "Pocket 3 的估算值，并非校准后的传感器限值。其他 D-Log M 相机建议使用 IRE。"
     val readHelp =
-            "How false color reads log footage. 709 reads the camera's official Rec.709 look, " +
-                "the way RED, ARRI and most monitors apply false color, so clip means clipped in " +
-                "the Rec.709 image. LOG reads the raw signal like WAVE, with the full highlight " +
-                "range and the camera's own clip."
+            "假色读取 Log 素材的方式。709 会读取相机官方 Rec.709 风格，" +
+                "与 RED、ARRI 和多数监视器应用假色的方式一致，因此过曝表示" +
+                "Rec.709 图像中过曝。LOG 会像波形一样读取原始信号，保留完整高光范围和相机的" +
+                "自身削波点。"
     com.opencapture.monitorui.MonitorFalseColorMenu(
-        listOf("CineStop", "Video", "IRE", "Limits").map(MonitorFalseColorSelection::fromMenuLabel),
+        listOf("电影档", "视频", "IRE", "限幅").map(MonitorFalseColorSelection::fromMenuLabel),
         state.falseColorScale, { haptics.selection(); state.setFalseColor(scale = it) }, { it.menuLabel },
         state.falseColorRec709, { haptics.selection(); state.setFalseColorRead(it) },
         falseColorReferenceValues(state, transfer, host.scopeCeiling(state), host.rec709LookCurve(transfer)), state.falseColorReference,
@@ -336,7 +336,7 @@ private fun ParadeOptions(state: MonitorAssistState, supportsCalibratedReference
 @Composable
 private fun HistogramOptions(state: MonitorAssistState, supportsCalibratedReferences: Boolean) {
     if (!supportsCalibratedReferences) {
-        Text("Encoded code percentage. Source calibration unavailable.", color = MonitorPalette.muted, fontSize = 11.sp)
+        Text("显示编码百分比；当前信号源没有校准数据。", color = MonitorPalette.muted, fontSize = 11.sp)
         return
     }
     val haptics = LocalOperatorHaptics.current

@@ -60,6 +60,7 @@ public enum class MonitorSettingsTab(
     public val title: String, public val subtitle: String, public val pill: String, public val rail: String,
 ) {
     LINK("链路", "连接状态与链路行为。", "LIVE", "连接"),
+    WATCH("手表遥控", "手表取景与拍照/录制控制。", "WATCH", "手表遥控"),
     SHARING("分享", "即将推出。", "SHARE", "即将推出"),
     ASSIST("监看辅助", "实时工具行为。", "ASSIST", "示波器与叠加"),
     CONTROLS("控制", "触摸与安全。", "TOUCH", "拨盘与安全"),

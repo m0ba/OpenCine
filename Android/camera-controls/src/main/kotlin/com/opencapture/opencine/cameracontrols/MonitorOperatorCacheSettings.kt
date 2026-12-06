@@ -85,7 +85,7 @@ public fun MonitorOperatorCacheSettings(
         onDismissRequest = model::cancelConfirmation,
         title = { Text("清空缓存？", color = LiveDesign.text) },
         text = { Text(clearHelp, color = LiveDesign.muted) },
-        confirmButton = { TextButton(onClick = model::clear) { Text("Clear", color = MonitorPalette.recording) } },
+        confirmButton = { TextButton(onClick = model::clear) { Text("清空", color = MonitorPalette.recording) } },
         dismissButton = { TextButton(onClick = model::cancelConfirmation) { Text("取消", color = LiveDesign.muted) } },
         containerColor = LiveDesign.surface,
     )

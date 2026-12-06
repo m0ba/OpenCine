@@ -44,7 +44,7 @@ public object MonitorWatcherPasscodeRule {
     public const val MINIMUM_LENGTH: Int = 4
 
     /** Shown under a broadcaster's entry that is not yet long enough to take effect. */
-    public const val TOO_SHORT_HINT: String = "At least 4 characters, or empty for an open feed."
+    public const val TOO_SHORT_HINT: String = "至少 4 个字符；开放观看可留空。"
 
     /** What a broadcaster's entry means. */
     public sealed interface Entry {

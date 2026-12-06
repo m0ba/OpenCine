@@ -1,13 +1,14 @@
 package com.opencapture.monitorui
 
 enum class MonitorGuideFamily(val label: String) {
-    FILM("Film"),
-    SOCIAL("Social"),
+    FILM("电影"),
+    SOCIAL("社交"),
     ;
 
     companion object {
         fun fromPersisted(raw: String): MonitorGuideFamily =
-            entries.firstOrNull { it.label == raw || it.name == raw } ?: FILM
+            entries.firstOrNull { it.label == raw || it.name == raw }
+                ?: if (raw == "Film") FILM else if (raw == "Social") SOCIAL else FILM
     }
 }
 
@@ -67,7 +68,7 @@ object MonitorGridGeometry {
     val phiFractions = listOf(0.382f, 0.618f)
     const val STROKE_OPACITY = 0.22f
     const val STROKE_WIDTH_DP = 1f
-    val optionLabels = listOf("Thirds", "Phi Grid", "Diagonal")
+    val optionLabels = listOf("三分线", "黄金比例网格", "对角线")
 
     fun segments(
         feed: MonitorScopeRect,
@@ -129,16 +130,16 @@ object MonitorCrosshairGeometry {
     const val ARM_LENGTH_DP = 40f
     const val STROKE_WIDTH_DP = 1.4f
     const val OPACITY = 0.65f
-    const val HELP = "Tap the toolbar button to show or hide the centre crosshair."
+    const val HELP = "点按工具栏按钮可显示或隐藏中心准星。"
 }
 
 /** One safe area drawn inside every frame line. */
 enum class MonitorGuideSafeAreaKind(val title: String, val help: String) {
     ACTION(
-        "Action safe",
-        "A dashed line inside each frame line. Keep the action inside it to leave room to stabilize or reframe.",
+        "动作安全框",
+        "画面边框内的虚线区域，将主要动作保持在框内，可为稳定或重新构图留出空间。",
     ),
-    TITLE("Title safe", "A dotted line inside each frame line for text and graphics."),
+    TITLE("字幕安全框", "画面边框内的点线区域，用于放置文字和图形。"),
 }
 
 /** A safe area that is switched on, with its share of the frame line. */
@@ -179,7 +180,7 @@ data class MonitorGuideSafeAreas(
         const val STANDARD_ACTION_PERCENT: Int = 90
         const val STANDARD_TITLE_PERCENT: Int = 80
         val STANDARD: MonitorGuideSafeAreas = MonitorGuideSafeAreas()
-        const val SIZE_HELP: String = "Share of the frame line's width and height, from 50% to 99%."
+        const val SIZE_HELP: String = "安全框占画面宽高的比例，范围为 50% 至 99%。"
 
         fun label(percent: Int): String = "$percent%"
 

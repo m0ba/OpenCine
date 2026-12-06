@@ -114,11 +114,11 @@ fun TrafficLightsPanel(state: MonitorAssistState, modifier: Modifier = Modifier,
 
 object NDAssist {
     const val HELP =
-        "Meters the live picture against middle gray and suggests a screw-on ND (stops and ND number) to balance it. The app cannot set a filter."
+        "以中灰为基准测量实时画面，并建议适合的旋入式 ND 档位（曝光档与 ND 数值）。应用无法实际控制滤镜。"
     const val METER_TITLE = "ND"
-    const val NOTATION_TITLE = "Units"
+    const val NOTATION_TITLE = "单位"
     const val NOTATION_HELP =
-        "Stops vs middle gray, filter factor (ND16 / ND32 / ND64), or optical density (ND 0.3 = 1 stop)."
+        "可选择相对中灰的曝光档、滤镜倍率（ND16 / ND32 / ND64）或光学密度（ND 0.3 = 1 档）。"
 }
 
 @Composable

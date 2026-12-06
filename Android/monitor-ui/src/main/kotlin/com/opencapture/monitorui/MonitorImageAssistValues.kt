@@ -2,13 +2,13 @@ package com.opencapture.monitorui
 
 /**
  * [persisted] is the saved key. [STOPS] is the scale now labeled Video; its key stays
- * "CineStop" so saved settings keep the scale they chose. CineStop is [SCENE_STOPS].
+ * "电影档" so saved settings keep the scale they chose. CineStop is [SCENE_STOPS].
  */
 enum class MonitorFalseColorSelection(val persisted: String, val menuLabel: String) {
-    SCENE_STOPS("SceneStops", "CineStop"),
-    STOPS("CineStop", "Video"),
+    SCENE_STOPS("SceneStops", "电影档"),
+    STOPS("电影档", "视频"),
     IRE("IRE", "IRE"),
-    LIMITS("Limits", "Limits"),
+    LIMITS("限幅", "限幅"),
     ;
 
     val usesSceneStops: Boolean get() = this == SCENE_STOPS
@@ -23,9 +23,9 @@ enum class MonitorFalseColorSelection(val persisted: String, val menuLabel: Stri
 
         fun fromMenuLabel(label: String): MonitorFalseColorSelection =
             when (label) {
-                "Video" -> STOPS
+                "视频" -> STOPS
                 "IRE" -> IRE
-                "Limits" -> LIMITS
+                "限幅" -> LIMITS
                 else -> SCENE_STOPS
             }
     }

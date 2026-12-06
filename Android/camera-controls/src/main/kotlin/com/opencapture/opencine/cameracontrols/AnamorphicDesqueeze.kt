@@ -5,9 +5,9 @@ import com.opencapture.opencine.media.MonitorDesqueezeDirection
 
 /** Presentation only: the source pixels, scope samples and delivered files stay unchanged. */
 object AnamorphicDesqueeze {
-    const val HELP = "Corrects the displayed shape of an anamorphic image in live view and playback. " +
-        "Horizontal widens the image; Vertical makes it taller. The full image stays fitted. " +
-        "Recordings, photos, exports and scope measurements are unchanged."
+    const val HELP = "校正实时监看和回放中变形宽银幕画面的显示比例。" +
+        "水平方向会使画面变宽，垂直方向会使画面变高；完整画面仍保持在显示区域内。" +
+        "录制文件、照片、导出文件和示波器测量均不会改变。"
 
     fun snap(value: Double): Double = MonitorAnamorphicDesqueeze.snap(value)
     fun label(value: Double): String = MonitorAnamorphicDesqueeze.label(value)

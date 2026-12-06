@@ -101,9 +101,9 @@ public class MonitorRemoteShutter(context: Context, sessionTag: String) {
 
     public companion object {
         /** The Controls row title and caption every app shows for this owner. */
-        public const val TITLE: String = "Bluetooth Remote Shutter"
+        public const val TITLE: String = "蓝牙远程快门"
         public const val CAPTION: String =
-            "A paired Bluetooth shutter remote's button press starts or stops recording while the live view is up front. Android cannot reliably distinguish Bluetooth from phone hardware keys, so Volume Up/Down and Play/Pause also toggle recording. Record Confirmation is skipped for remote presses."
+            "已配对的蓝牙快门按键可在实时监看界面前台时开始或停止录制。Android 无法可靠区分蓝牙设备与手机实体键，因此音量加减和播放/暂停键也会切换录制状态。远程按键不会弹出录制确认。"
     }
 }
 

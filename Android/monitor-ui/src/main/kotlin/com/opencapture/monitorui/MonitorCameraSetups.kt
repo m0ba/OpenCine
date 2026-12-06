@@ -127,10 +127,10 @@ internal fun MonitorSetupChips(
                 Modifier.heightIn(min = 44.dp)
                     .combinedClickable(
                         enabled = enabled, role = Role.Button, onClick = { onSetup(setup) },
-                        onLongClickLabel = "Setup options",
+                        onLongClickLabel = "连接选项",
                         onLongClick = if (onRenameSetup != null || setup.canForget && onForgetSetup != null) ({ menu = true }) else null,
                     )
-                    .semantics { contentDescription = "Connect $cameraName over ${setup.title}" }
+                    .semantics { contentDescription = "通过${setup.title}连接 $cameraName" }
                     .testTag("cameras.setup.${setup.kind ?: setup.id}"),
                 contentAlignment = Alignment.Center,
             ) {
@@ -165,7 +165,7 @@ internal fun MonitorSetupChips(
             Row(
                 Modifier.heightIn(min = 44.dp)
                     .clickable(enabled = enabled, role = Role.Button, onClick = onAddSetup)
-                    .semantics { contentDescription = "Add a setup for $cameraName" }
+                    .semantics { contentDescription = "为 $cameraName 添加连接" }
                     .testTag("cameras.addSetup"),
                 verticalAlignment = Alignment.CenterVertically,
             ) {

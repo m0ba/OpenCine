@@ -19,12 +19,12 @@ import kotlin.math.roundToInt
 
 object CaptureLists {
     /** iOS `ExpoMode.allCases.map(\.label)` — MODE sheet rows. */
-    val expoLabels: List<String> = listOf("Auto", "Manual")
+    val expoLabels: List<String> = listOf("自动", "手动")
 
     fun expoLabel(mode: Int): String =
         when (mode) {
-            CameraCommands.EXPO_AUTO -> "Auto"
-            CameraCommands.EXPO_MANUAL -> "Manual"
+            CameraCommands.EXPO_AUTO -> "自动"
+            CameraCommands.EXPO_MANUAL -> "手动"
             else -> "—"
         }
 
@@ -39,8 +39,8 @@ object CaptureLists {
 
     fun expoModeFromLabel(label: String): Int? =
         when (label) {
-            "Auto" -> CameraCommands.EXPO_AUTO
-            "Manual" -> CameraCommands.EXPO_MANUAL
+            "自动" -> CameraCommands.EXPO_AUTO
+            "手动" -> CameraCommands.EXPO_MANUAL
             else -> null
         }
 
@@ -91,7 +91,7 @@ object CaptureLists {
     ): String =
         when {
             sheet == LiveSheet.SHUTTER && !isEvSheet(sheet, expoMode) ->
-                if (CameraCommands.isPhotoMode(shootingMode)) "Speed" else sheet.subtitle
+                if (CameraCommands.isPhotoMode(shootingMode)) "速度" else sheet.subtitle
             sheet == LiveSheet.SHUTTER ->
                 shutterHeaderSubtitle(
                     isEvSheet(sheet, expoMode),
@@ -112,7 +112,7 @@ object CaptureLists {
         selectedAspect: VideoAspect? = null,
     ): List<String> =
         when {
-            sheet == LiveSheet.ISO && offersIsoAuto -> listOf("Auto", "Manual")
+            sheet == LiveSheet.ISO && offersIsoAuto -> listOf("自动", "手动")
             sheet == LiveSheet.SHUTTER ->
                 shutterModeTabs(isEvSheet(sheet, status.expoMode), status.shootingMode)
             sheet == LiveSheet.WB -> CaptureLists.wbTabs
@@ -163,7 +163,7 @@ object CaptureLists {
     fun withEffectiveVideoFormats(status: CameraStatus, model: CameraModel?): CameraStatus =
         status.copy(availableVideoFormats = effectiveVideoFormats(status, model))
 
-    const val PHOTO_FORMAT_READOUT = "Photo"
+    const val PHOTO_FORMAT_READOUT = "照片"
 
     fun formatPickerEditable(status: CameraStatus, model: CameraModel? = null): Boolean {
         if (CameraCommands.isPhotoMode(status.shootingMode)) return false
@@ -252,22 +252,22 @@ object CaptureLists {
 
     fun shouldRefreshAudio(sheet: LiveSheet): Boolean = sheet == LiveSheet.AUDIO
 
-    const val FACE_PRIORITY_TITLE = "Face Priority"
+    const val FACE_PRIORITY_TITLE = "人脸优先"
     const val FACE_PRIORITY_HELP =
-        "On: EV follows faces to middle gray. Several faces use the median. First couple of seconds after a face appears are faster, then about 1 s. Off: put EV back to what it was, or 0.0."
-    const val NATIVE_ISO_HOP_TITLE = "Auto Native ISO"
+        "开启：EV 会跟随人脸调整到中灰；多张人脸取中位数。人脸出现后的前几秒响应更快，随后约每秒一次。关闭：EV 恢复为原值或 0.0。"
+    const val NATIVE_ISO_HOP_TITLE = "自动原生 ISO"
     const val NATIVE_ISO_HOP_HELP =
-        "On: switching D-Log ↔ D-Log2 hops ISO to that curve's starred native if you were still on native. Off: keep the ISO you set."
+        "开启：在 D-Log 与 D-Log2 间切换时，如果你仍使用原生 ISO，会自动跳到对应曲线标记的原生 ISO。关闭：保持你设置的 ISO。"
 
     val evLabels: List<String> = EvComp.allCases.map { it.label }
 
     /** Core `WhiteBalance.kelvinLadder`; AWB lock snaps to it in the core. */
     val kelvinValues: List<Int> = (2_000..10_000 step 100).toList()
     val kelvinLabels: List<String> = kelvinValues.map { "${it}K" }
-    val wbTabs: List<String> = listOf("Mode", "Kelvin", "Tint")
-    val wbModeRows: List<String> = listOf("Auto", "Custom")
+    val wbTabs: List<String> = listOf("模式", "色温", "色调")
+    val wbModeRows: List<String> = listOf("自动", "自定义")
     /** iOS `CaptureLists.awbLock`: WB Mode drum entry left of Auto. */
-    const val AWB_LOCK = "AWB Lock"
+    const val AWB_LOCK = "自动白平衡锁定"
     /** iOS `CaptureLists.awbLockTile`: WB tile while locked; `AWB Lock` would outgrow `10000K`. */
     const val AWB_LOCK_TILE = "AWB-L"
 
@@ -308,9 +308,9 @@ object CaptureLists {
         shootingMode: Int = CameraCommands.SHOOT_VIDEO,
     ): List<String> =
         if (isEvSheet || CameraCommands.isPhotoMode(shootingMode)) emptyList()
-        else listOf("Speed", "Angle")
+        else listOf("速度", "角度")
 
-    fun shutterHeaderTitle(isEvSheet: Boolean): String = if (isEvSheet) "EV" else "SHUTTER"
+    fun shutterHeaderTitle(isEvSheet: Boolean): String = if (isEvSheet) "EV" else "快门"
 
     fun shutterHeaderSubtitle(
         isEvSheet: Boolean,
@@ -318,9 +318,9 @@ object CaptureLists {
         facePriority: Boolean,
     ): String =
         when {
-            isEvSheet -> if (facePriority) "Face priority" else "Compensation"
-            isAngleSheet -> "Angle"
-            else -> "Speed"
+            isEvSheet -> if (facePriority) "人脸优先" else "补偿"
+            isAngleSheet -> "角度"
+            else -> "速度"
         }
 
     fun shutterWheelOptions(
@@ -535,9 +535,9 @@ object CaptureLists {
         if (status.wbMode == CameraCommands.WB_CUSTOM && !awbLocked) WB_TAB_KELVIN else WB_TAB_MODE
 
     fun wbModeRowSelected(status: CameraStatus, awbLocked: Boolean = false): String =
-        if (awbLocked) AWB_LOCK else if (status.wbMode == CameraCommands.WB_CUSTOM) "Custom" else "Auto"
+        if (awbLocked) AWB_LOCK else if (status.wbMode == CameraCommands.WB_CUSTOM) "自定义" else "自动"
 
-    fun wbSendsAuto(label: String): Boolean = label == "Auto"
+    fun wbSendsAuto(label: String): Boolean = label == "自动"
 
     fun wbDrumSelection(status: CameraStatus): String {
         val k = "${currentKelvin(status)}K"
@@ -561,7 +561,7 @@ object CaptureLists {
 
     fun tintLabel(tint: Int): String {
         val t = tint.coerceIn(-100, 100)
-        if (t == 0) return "Neutral"
+        if (t == 0) return "中性"
         return if (t > 0) "+$t" else "$t"
     }
 
@@ -612,7 +612,7 @@ object CaptureLists {
             }
         val live = CameraCommands.shootingModeLabel(shootingMode, name, profile) ?: return labels
         if (shootingMode != CameraCommands.SHOOT_LIVE_PHOTO || live in labels) return labels
-        val photoIdx = labels.indexOf("Photo")
+        val photoIdx = labels.indexOf("照片")
         return if (photoIdx >= 0) {
             labels.take(photoIdx + 1) + live + labels.drop(photoIdx + 1)
         } else {
@@ -621,7 +621,7 @@ object CaptureLists {
     }
 
     fun shootingModeRaw(label: String, name: String?, profile: CameraLabelProfile = CameraLabelProfile.standard): Int? {
-        if (label == "Live Photo") return null
+        if (label == "实况照片") return null
         val modes = CameraCommands.shootingModeCarousel(profile)
         val labels = modes.map { CameraCommands.shootingModeLabel(it, name, profile).orEmpty() }
         val index = labels.indexOf(label)
@@ -694,7 +694,7 @@ object CaptureLists {
 
     fun isoChipValue(status: CameraStatus): String =
         when {
-            status.isoIndex == 0 -> "Auto"
+            status.isoIndex == 0 -> "自动"
             status.iso > 0 -> "${status.iso}"
             status.isoIndex > 0 -> CameraCommands.isoLabel(status.isoIndex)
             else -> "—"
@@ -702,8 +702,8 @@ object CaptureLists {
 
     fun wbChipValue(status: CameraStatus, awbLocked: Boolean = false): String =
         if (awbLocked) AWB_LOCK_TILE else when (status.wbMode) {
-            CameraCommands.WB_CUSTOM -> if (status.wbKelvin > 0) "${status.wbKelvin}K" else "Custom"
-            CameraCommands.WB_AUTO -> "Auto"
+            CameraCommands.WB_CUSTOM -> if (status.wbKelvin > 0) "${status.wbKelvin}K" else "自定义"
+            CameraCommands.WB_AUTO -> "自动"
             else -> "—"
         }
 

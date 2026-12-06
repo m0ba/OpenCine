@@ -194,7 +194,7 @@ fun CaptureDrumWheel(
 fun FocusBody(status: CameraStatus, labels: List<String> = CaptureFocusChoices.labels, enabled: Boolean, onSelect: (String) -> Unit) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         CaptureDrumWheel(labels, CaptureFocusChoices.selection(status, labels), interactive = enabled, onSelect = onSelect)
-        Text("AF-S focuses once. AF-C follows focus continuously; the other modes use the camera's supported tracking modes.",
+        Text("AF-S 单次对焦；AF-C 持续跟踪对焦；其他模式使用相机支持的追踪方式。",
             style = LiveType.ui(9.5f).copy(lineHeight = 13.3.sp), color = LiveDesign.faint)
     }
 }

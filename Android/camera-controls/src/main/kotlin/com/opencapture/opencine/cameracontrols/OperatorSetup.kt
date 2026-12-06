@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -235,6 +236,8 @@ class OperatorSetupApp(
      * state); null, or a slot returning null, leaves it out.
      */
     val liveStream: (@Composable () -> MonitorSettingsLiveStreamSource?)? = null,
+    /** App-owned Watch Relay tab content, placed after Link. */
+    val watch: (@Composable ColumnScope.() -> Unit)? = null,
 )
 
 fun toggledCleanPins(prefs: OperatorPreferenceStore, current: Set<String>, toolKey: String): Set<String> {
@@ -293,6 +296,7 @@ fun OperatorSetupScreen(model: OperatorSetupModel, state: OperatorSetupState, ap
         feedback = { operatorHaptic(view, model.hapticsEnabled) }, report = app.reportProblem)
     MonitorOperatorSettingsBody(MonitorOperatorSettingsInputs(configuration, model.operatorSettingsTab,
         { model.operatorSettingsTab = it }, MonitorOperatorPictureSettings.Deployed(model, state, app),
+        watch = app.watch,
         scrollOffsets = model.operatorSettingsScrollOffsets, onScroll = model::noteOperatorSettingsScroll))
 }
 

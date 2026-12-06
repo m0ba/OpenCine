@@ -4,6 +4,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -77,6 +78,8 @@ internal class MonitorOperatorSettingsInputs(
     val onSelect: (MonitorSettingsTab) -> Unit,
     val picture: MonitorOperatorPictureSettings,
     val sourceIdentity: Any? = null,
+    /** App-owned tab content supplied after the Link tab. */
+    val watch: (@Composable ColumnScope.() -> Unit)? = null,
     /** Each tab's scroll offset and where the open tab is scrolled to (A2-84). */
     val scrollOffsets: Map<MonitorSettingsTab, Int> = emptyMap(),
     val onScroll: (MonitorSettingsTab, Int) -> Unit = { _, _ -> },
@@ -125,7 +128,7 @@ internal fun MonitorOperatorSettingsBody(inputs: MonitorOperatorSettingsInputs) 
     }
 }
 
-internal const val MONITOR_LINK_UNAVAILABLE: String = "No app is available for that action."
+internal const val MONITOR_LINK_UNAVAILABLE: String = "没有可执行此操作的应用。"
 
 @Composable
 private fun MonitorOperatorSettingsRows(
@@ -143,6 +146,7 @@ private fun MonitorOperatorSettingsRows(
     val picture = inputs.picture
     when (tab) {
         MonitorSettingsTab.LINK -> SettingsLink(configuration.link)
+        MonitorSettingsTab.WATCH -> inputs.watch?.invoke()
         MonitorSettingsTab.SHARING -> SettingsSharing(configuration.sharing, configuration.feedback, configuration.liveStream)
         MonitorSettingsTab.ASSIST -> when (picture) {
             is MonitorOperatorPictureSettings.Deployed -> AssistRows(picture.model, picture.state, picture.app, onOpenLut)
@@ -183,10 +187,10 @@ private fun MonitorOperatorSettingsRows(
 @Composable
 private fun SessionAssistSettings(source: MonitorOperatorPictureSettings.Session) {
     val assist = source.assist
-    MonitorSettingsRowCard("View Assist") {
+    MonitorSettingsRowCard("监看辅助") {
         source.availableAssistTools.forEach { tool ->
             MonitorSettingsSwitchInlineRow(tool.title, assist.isOn(tool),
-                help = "Apply this monitor tool to the displayed picture.", testTag = "monitor.assist.${tool.name}") {
+                help = "将此监看工具应用到当前画面。", testTag = "monitor.assist.${tool.name}") {
                 assist.toggle(tool)
             }
             if (tool !in setOf(MonitorAssistTool.EV, MonitorAssistTool.LEVEL) &&
@@ -204,7 +208,7 @@ private fun SessionDisplaySettings(source: MonitorOperatorPictureSettings.Sessio
     @Suppress("UNUSED_VARIABLE") val observedRevision = revision.intValue
     val preferences = source.preferences
     val session = source.session
-    MonitorPanelSettings(preferences.hdrDisplay, "Show the native monitor in HDR when the display supports it.",
+    MonitorPanelSettings(preferences.hdrDisplay, "显示设备支持时，以 HDR 显示原生监看画面。",
         { preferences.hdrDisplay = it; onPreferenceChanged() })
     OperatorDisplaySections(session, setOf(MonitorDisplaySection.STATUS_BAR, MonitorDisplaySection.CAMERA_VALUES,
         MonitorDisplaySection.LOCK_BUTTON, MonitorDisplaySection.REC_READOUT, MonitorDisplaySection.TIMECODE,

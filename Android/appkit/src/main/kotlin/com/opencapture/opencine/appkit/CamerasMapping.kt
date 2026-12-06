@@ -192,7 +192,7 @@ public object CamerasMapping {
         }
         val settings = failure?.actions?.contains(RecoveryAction.OpenSettings) == true
         return MonitorPairingPresentation(
-            steps = listOf(MonitorPairingStep("寻找相机", "Nearby cameras")) + plan.map { MonitorPairingStep(it.title, it.detail) },
+            steps = listOf(MonitorPairingStep("寻找相机", "附近相机")) + plan.map { MonitorPairingStep(it.title, it.detail) },
             currentStep = current,
             title = failure?.title ?: step?.title ?: "寻找相机",
             body = failure?.message ?: step?.detail ?: "打开相机，并让手机保持在附近。",
@@ -207,7 +207,7 @@ public object CamerasMapping {
             devices = if (choosing) {
                 state.nearby.map {
                     MonitorPairingDevice(
-                        it.id, it.camera.name, "${it.camera.model} · nearby", selected = state.selection == it.id,
+                        it.id, it.camera.name, "${it.camera.model} · 附近", selected = state.selection == it.id,
                         busy = state.attempts.isNotEmpty(), signalBars = it.camera.signalBars,
                     )
                 }
@@ -227,7 +227,7 @@ public object CamerasMapping {
             },
             primaryActionEnabled = failure != null || (choosing && selected != null),
             backAction = when {
-                !choosing -> "Cancel"
+                !choosing -> "取消"
                 state.saved.isEmpty() -> null
                 else -> "返回"
             },
@@ -241,7 +241,7 @@ public object CamerasMapping {
         return CameraItem(
             id = camera.id,
             name = copy?.name ?: camera.name,
-            subtitle = copy?.subtitle ?: if (camera.model.isEmpty()) "附近" else "${camera.model} · nearby",
+            subtitle = copy?.subtitle ?: if (camera.model.isEmpty()) "附近" else "${camera.model} · 附近",
             badge = if (held) "使用中" else "新相机",
             status = if (held) "已被其他设备使用" else copy?.status ?: "可以配对",
             actionTitle = "配对",

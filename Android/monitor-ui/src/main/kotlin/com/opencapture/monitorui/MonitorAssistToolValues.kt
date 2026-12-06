@@ -31,7 +31,7 @@ enum class MonitorAssistTool {
     /** Settings names, matching the shared Swift catalog. */
     val displaySettingsTitle: String
         get() = when (this) {
-            PARADE -> "Parade"
+            PARADE -> "RGB 波形"
             ND -> "ND"
             else -> title
         }
@@ -40,23 +40,23 @@ enum class MonitorAssistTool {
         get() =
             when (this) {
                 LUT -> "LUT"
-                PEAK -> "Peaking"
-                FALSE -> "False Color"
-                ZEBRA -> "Zebra"
-                WAVE -> "Waveform"
-                PARADE -> "RGB Parade"
-                HISTO -> "Histogram"
-                VECTOR -> "Vectorscope"
-                LIGHTS -> "Traffic Lights"
-                ND -> "ND Suggestion"
-                EV -> "EV Meter"
-                AUDIO -> "Audio Levels"
-                GUIDES -> "Guides"
-                GRID -> "Grid"
-                CROSS -> "Crosshair"
-                LEVEL -> "Level"
-                DESQ -> "Anamorphic Desqueeze"
-                MIRROR -> "Mirror"
+                PEAK -> "峰值对焦"
+                FALSE -> "假色"
+                ZEBRA -> "斑马纹"
+                WAVE -> "波形"
+                PARADE -> "RGB 波形"
+                HISTO -> "直方图"
+                VECTOR -> "矢量示波器"
+                LIGHTS -> "信号灯"
+                ND -> "ND 建议"
+                EV -> "EV 测光表"
+                AUDIO -> "音频电平"
+                GUIDES -> "参考线"
+                GRID -> "网格"
+                CROSS -> "准星"
+                LEVEL -> "水平仪"
+                DESQ -> "变形宽银幕还原"
+                MIRROR -> "镜像"
             }
 
     /** The fixed camera EV meter and LEVEL are tap-only toggles. */

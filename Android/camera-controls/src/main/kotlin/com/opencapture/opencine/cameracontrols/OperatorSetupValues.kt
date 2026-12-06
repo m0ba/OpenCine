@@ -112,92 +112,92 @@ fun formatAppVersion(versionName: String, versionCode: Long): String = "$version
 @Suppress("PropertyName")
 open class OperatorHelpCopy(appName: String) {
     val CURRENT_TRANSPORT =
-        "Pocket uses Bluetooth to pair, then the camera's own Wi-Fi for HEVC. USB-C, hotspot, and HDMI capture are not in this build."
-    val PHASE = "Where the BLE → Wi-Fi → datalink handshake is right now."
+        "Pocket 先通过蓝牙配对，再连接相机自身的 Wi-Fi 传输 HEVC。此版本不包含 USB-C、热点和 HDMI 采集。"
+    val PHASE = "显示 BLE → Wi-Fi → 数据链路握手当前所处的阶段。"
     val CAMERA_WIFI =
-        "SSID joined for this session. The password stays in the Android Keystore on this phone."
+        "本次会话已加入的 SSID。密码保存在此手机的 Android Keystore 中。"
     val SAVED_CAMERAS =
-        "Pair from the home list. Settings does not start a new pair. That stays on Your cameras."
-    val EDIT_VIEW = "Opens the monitor with an eye on each element you can show or hide."
+        "请从首页列表开始配对。设置页不会发起新的配对，该操作位于“我的相机”。"
+    val EDIT_VIEW = "打开监看界面，并标识每个可显示或隐藏的界面元素。"
     val FRAME_IO =
-        "Sign in to upload clips from the share popup. Frame.io needs the internet, so the phone hops off the camera Wi‑Fi for the upload."
-    val RECORD_CONFIRMATION = "Ask before starting or stopping recording to prevent mistaps."
+        "登录后可从分享弹窗上传片段。Frame.io 需要联网，因此上传时手机会暂时离开相机 Wi-Fi。"
+    val RECORD_CONFIRMATION = "开始或停止录制前先确认，避免误触。"
     val SHOOTING_MODE =
-        "Switch the camera between Video, Photo and the time-based modes. The camera reports " +
-            "the mode back, so this follows a change made on the body itself."
+        "在视频、照片和定时模式之间切换。相机回报当前模式，因此机身端做出的更改也会同步显示。" +
+            ""
     val HAPTICS =
-        "Short confirmation pulses for switches, settings, and gimbal limits. A connected controller also rumbles at a stop."
+        "开关、设置和云台限位操作时提供短促确认振动；连接的控制器到达限位时也会振动。"
     val JOYSTICK_SENSITIVITY =
-        "How far a stick throw moves the gimbal, on-screen or with a connected game controller. Small throws crawl; full throw is fastest. 4 is the captured feel. 5 reaches full speed sooner; 1 is the slowest."
+        "控制摇杆推动云台的幅度，适用于屏幕摇杆和已连接的游戏手柄。小幅推动移动较慢，推到底最快。4 为默认手感，5 更快达到全速，1 最慢。"
     val VIRTUAL_JOYSTICK_SIZE =
-        "How large the on-screen stick is. Medium is the default. Large is easier to grab; Small keeps more of the picture clear."
+        "设置屏幕摇杆的大小。默认“中”；“大”更易操作，“小”可减少对画面的遮挡。"
     val VIRTUAL_JOYSTICK_INVERT_PAN =
-        "Reverse left and right on the on-screen stick. Off is the default. A game controller is unchanged."
+        "反转屏幕摇杆的左右方向。默认关闭，不影响游戏手柄。"
     val VIRTUAL_JOYSTICK_INVERT_TILT =
-        "Reverse up and down on the on-screen stick. Off is the default. A game controller is unchanged."
+        "反转屏幕摇杆的上下方向。默认关闭，不影响游戏手柄。"
     val VIRTUAL_JOYSTICK_DEADZONE =
-        "Ignore small movements near the center. The default is 8%. Increase it to make the center less sensitive."
+        "忽略摇杆中心附近的轻微移动。默认 8%，提高该值可降低中心区域灵敏度。"
     val VIRTUAL_JOYSTICK_RESPONSE =
-        "Standard keeps the current feel. Linear responds evenly. Fine makes small movements gentler."
+        "“标准”保持当前手感；“线性”响应均匀；“精细”让小幅移动更柔和。"
     val GIMBAL_JOYSTICK =
-        "Which analog stick pans and tilts. Left is the default. The other stick does not move the gimbal."
+        "选择控制云台平移和俯仰的摇杆。默认为左摇杆，另一个摇杆不会移动云台。"
     val GAMEPAD =
-        "A connected game controller. The selected gimbal joystick pans and tilts. Cross/A records. Circle/B recenters. Square/X is rotate-180. Triangle/Y tracks a face. L1/R1 jump zoom out/in. L2/R2 hold-to-zoom (deeper is faster). D-pad up/down ISO, left/right shutter. Unplug rests the stick. On-screen stick wins while you hold it."
+        "连接游戏手柄后，所选云台摇杆控制平移和俯仰。叉/A 开始录制，圆/B 回中，方/X 旋转 180°，三角/Y 追踪人脸。L1/R1 跳变缩小/放大，L2/R2 按住变焦（按得越深越快）。方向键上下调 ISO，左右调快门。拔出手柄后摇杆复位；按住屏幕摇杆时优先使用屏幕摇杆。"
     val KEEP_SCREEN_AWAKE =
         MonitorSettingsCopy.keepScreenAwake
     val HDR_DISPLAY =
-        "Outdoor panel brightness, not a grade. WAVE, HISTO, PARADE, VECTOR, zebras and false color still read the decoded camera signal, so judge exposure there, not from how bright the picture looks. Screen recording drops back to a normal SDR picture so the file is not HDR-boosted. This is not the camera's HDR/HLG color mode. Off by default."
-    val THEME = "Charcoal field-monitor chrome with Sky Blue accents, tuned for low reflection on set."
-    val SUPPORT = "Connection, live view, controls, and troubleshooting."
-    val REPORT = "Opens a public issue form on GitHub for this project."
+        "提高户外屏幕亮度，不改变调色。波形、直方图、RGB 波形、矢量示波器、斑马纹和假色仍读取解码后的相机信号，因此请根据这些工具判断曝光，而不是只看画面亮度。录屏会回退到普通 SDR，避免文件被 HDR 提亮。这并非相机的 HDR/HLG 色彩模式，默认关闭。"
+    val THEME = "炭黑色现场监看界面配天蓝色点缀，适合片场低反射环境。"
+    val SUPPORT = "连接、实时画面、控制与故障排除。"
+    val REPORT = "在 GitHub 打开本项目的公开问题表单。"
     val REPORT_PROBLEM =
-        "Tell us what happened. Technical details stay off unless you include them. You can attach up to three photos. Sending does not turn on automatic reports."
+        "请描述遇到的问题。除非主动勾选，否则不会附带技术信息。最多可附加三张照片。发送报告不会开启自动报告。"
     val RELIABILITY_REPORTS = MonitorSettingsCopy.automaticReports
     val RELIABILITY_UNAVAILABLE =
-        "This build cannot send automatic reports. You can still share or delete reports stored on this phone."
-    val FEATURE = "Start an idea in this project's feature-request discussion."
+        "此版本无法发送自动报告。你仍可分享或删除保存在本机的报告。"
+    val FEATURE = "在本项目的功能建议讨论区提出想法。"
     val SOURCE =
-        "View the $appName project on GitHub. Opening this may leave the camera Wi-Fi if that is the only network."
-    val LINK_HEALTH = "How healthy the camera link is right now: delivery, not radio RSSI."
+        "在 GitHub 查看 $appName 项目。如果当前仅连接相机 Wi-Fi，打开链接可能会离开该网络。"
+    val LINK_HEALTH = "显示当前相机链路的健康程度，依据画面数据送达情况，而非无线信号 RSSI。"
     val CLEAR_CACHE =
-        "Removes cached clips, thumbnails and camera indexes for every camera. Cameras reload their library when connected."
-    val LUT_LOOK = "Looks apply on this phone. The file on the camera is unchanged."
-    val APP_VERSION = "Current $appName build from the native project metadata."
-    val LOCAL_CACHE = "Cached clips, thumbnails and camera indexes for every camera on this phone."
+        "删除所有相机的缓存片段、缩略图和相机索引。重新连接相机后会重新加载媒体库。"
+    val LUT_LOOK = "风格仅在手机上应用，相机中的文件不会改变。"
+    val APP_VERSION = "当前 $appName 的构建版本，来自原生项目元数据。"
+    val LOCAL_CACHE = "此手机中所有相机的缓存片段、缩略图和相机索引。"
     val CACHE_FULL_RESOLUTION =
-        "Download the original camera file when you open a clip. Off keeps only the 720p proxy to save space. Share needs the original, so connect the camera if it is not cached."
+        "打开片段时下载相机原始文件。关闭后仅保留 720p 代理文件以节省空间。分享需要原始文件；若未缓存，请连接相机。"
     val FEED_UPSCALER = MonitorSettingsCopy.feedUpscaler
     val FALSE_COLOR_SCALE =
-        "The camera color mode selects D-Log, D-Log2, Rec.709, or HLG automatically. " +
-            "CineStop paints five stops around 18% gray, read through the " +
-            "camera's log curve: dark green −2, yellow-green −1, gray at 18%, light pink +1 " +
-            "(skin), soft yellow +2 (upper skin limit). Red is clipped and violet is crushed; " +
-            "other shadows are flat dark gray and other highlights flat light gray. " +
-            "Video paints video-level IRE stripes (green 41–48, pink 61–70, red clip) " +
-            "over luminance grayscale. IRE paints six video-level zones over " +
-            "luminance grayscale: purple crush, blue near-black, green 18% gray, pink one " +
-            "stop over, yellow near clip, red clip. On log, Video and IRE read the camera's " +
-            "Rec.709 look (709) or the raw signal (LOG), set under Read. Limits paints only shadow and highlight warnings, leaving other colors untouched."
+        "相机会根据色彩模式自动选择 D-Log、D-Log2、Rec.709 或 HLG。" +
+            "CineStop 通过相机 Log 曲线读取以 18% 灰为中心的五个曝光档：" +
+            "暗绿 −2、黄绿 −1、灰色 18%、浅粉 +1（肤色）、" +
+            "柔黄 +2（肤色上限）。红色表示过曝，紫色表示暗部压缩；" +
+            "其他阴影显示为深灰，其他高光显示为浅灰。" +
+            "Video 模式在亮度灰阶上绘制视频级 IRE 条纹（绿色 41–48、粉色 61–70、红色过曝），" +
+            "IRE 模式在亮度灰阶上绘制六个视频级区域：" +
+            "紫色暗部压缩、蓝色近黑、绿色 18% 灰、粉色高出一档、" +
+            "黄色接近过曝、红色过曝。在 Log 模式下，Video 和 IRE 会读取相机的" +
+            "Rec.709 风格（709）或原始信号（LOG），可在“读取”中设置。Limits 仅绘制阴影和高光警告，其他颜色保持不变。"
     val FALSE_COLOR_REFERENCE =
-        "Show a compact color key over live view while False Color is active."
+        "启用假色时，在实时画面上显示紧凑的颜色图例。"
     val PEAKING_SENSITIVITY =
-        "Higher sensitivity catches finer edges but can get noisy on detailed scenes."
-    val PEAKING_COLOR = "Choose the edge color that stays readable over your typical scene."
+        "灵敏度越高越容易识别细小边缘，但在复杂场景中噪点也会更多。"
+    val PEAKING_COLOR = "选择在常见场景中清晰可辨的边缘颜色。"
     val ZEBRA_UNITS =
-        "Switch between native 0-255 encoded codes and a 0-100 monitoring IRE scale."
+        "在原生 0–255 编码值和 0–100 监看 IRE 标尺之间切换。"
     val ZEBRA_HIGHLIGHT =
-        "High zebra warns when bright detail approaches clipping after the active log curve is compensated."
+        "高斑马纹会在补偿当前 Log 曲线后、明亮细节接近过曝时发出提示。"
     val ZEBRA_MIDTONE =
-        "Midtone zebra gives a curve-compensated reference band for faces or key subject exposure."
+        "中灰斑马纹提供经过曲线补偿的参考带，用于人脸或主体曝光。"
     val WAVEFORM_BRIGHTNESS =
-        "Raise trace intensity when the waveform is hard to read in bright light."
-    val PARADE_BRIGHTNESS = "Raise trace intensity when channel separation is hard to see."
+        "在强光下难以看清波形时，提高轨迹亮度。"
+    val PARADE_BRIGHTNESS = "难以分辨通道分离时，提高轨迹亮度。"
     val VECTORSCOPE_ZOOM =
-        "Magnifies only the chroma trace; the graticule stays at unity. The vectorscope reads the camera signal through the built-in display tone map, whatever LUT is on, so chroma stays meaningful."
+        "仅放大色度轨迹，刻度网格保持原比例。无论是否启用 LUT，矢量示波器都会通过内置显示色调映射读取相机信号，因此色度读数仍然有效。"
     val VECTORSCOPE_BRIGHTNESS =
-        "Raise trace intensity when the chroma plot is hard to read."
+        "难以看清色度图时，提高轨迹亮度。"
     val TRAFFIC_LIGHTS_COMPENSATION =
-        "Stops of crush/clip tolerance before a channel indicator glows. Shared with the histogram traffic lights."}
+        "设置通道指示灯亮起前的暗部压缩/高光过曝容差档位，与直方图信号灯共用该设置。"}
 
 /**
  * The clip cache directories: the app's [mediaRoots] (per-camera folders, each keeping its `index.json`)

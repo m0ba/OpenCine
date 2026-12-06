@@ -57,8 +57,8 @@ internal fun SettingsCameraPresets(model: CameraSettingsPresetsModel?, feedback:
         if (model.scope == null) {
             PresetNote(CameraSettingsPresetCopy.CONNECT_FIRST)
         } else {
-            MonitorSettingsInlineRow("Save current settings", CameraSettingsPresetCopy.HELP, showTopDivider = false) {
-                MonitorSettingsActionPill("Save", enabled = model.canSave,
+            MonitorSettingsInlineRow("保存当前设置", CameraSettingsPresetCopy.HELP, showTopDivider = false) {
+                MonitorSettingsActionPill("保存", enabled = model.canSave,
                     modifier = Modifier.testTag("monitor.settings.presets.save")) {
                     feedback(); name = ""; naming = true
                 }
@@ -74,23 +74,23 @@ internal fun SettingsCameraPresets(model: CameraSettingsPresetsModel?, feedback:
         model.message?.let { PresetNote(it, Modifier.testTag("monitor.settings.presets.message")) }
     }
     if (naming) AlertDialog(onDismissRequest = { naming = false },
-        title = { Text("Save preset") },
+        title = { Text("保存预设") },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Saves the camera's current exposure and white balance.")
+                Text("保存相机当前的曝光和白平衡。")
                 OutlinedTextField(value = name, onValueChange = { name = it }, singleLine = true,
                     placeholder = { Text(model.suggestedName) },
                     modifier = Modifier.fillMaxWidth().testTag("monitor.settings.presets.name"))
             }
         },
-        confirmButton = { TextButton(onClick = { naming = false; model.save(name) }) { Text("Save") } },
-        dismissButton = { TextButton(onClick = { naming = false }) { Text("Cancel") } })
+        confirmButton = { TextButton(onClick = { naming = false; model.save(name) }) { Text("保存") } },
+        dismissButton = { TextButton(onClick = { naming = false }) { Text("取消") } })
     deleting?.let { preset ->
         AlertDialog(onDismissRequest = { deleting = null },
-            title = { Text("Delete preset?") },
-            text = { Text("${preset.name} is removed from this phone. The camera is unchanged.") },
-            confirmButton = { TextButton(onClick = { deleting = null; model.delete(preset) }) { Text("Delete") } },
-            dismissButton = { TextButton(onClick = { deleting = null }) { Text("Cancel") } })
+            title = { Text("删除预设？") },
+            text = { Text("${preset.name} 将从本机删除，相机设置不会改变。") },
+            confirmButton = { TextButton(onClick = { deleting = null; model.delete(preset) }) { Text("删除") } },
+            dismissButton = { TextButton(onClick = { deleting = null }) { Text("取消") } })
     }
 }
 
@@ -109,12 +109,12 @@ private fun PresetRow(
                 Text(CameraSettingsPresetCopy.summary(preset), style = MonitorTypography.text(11f),
                     color = MonitorPalette.muted, maxLines = 2)
             }
-            MonitorSettingsActionPill("Recall", enabled = recallEnabled,
+            MonitorSettingsActionPill("调用", enabled = recallEnabled,
                 modifier = Modifier.testTag("monitor.settings.presets.recall")
-                    .semantics { contentDescription = "Recall ${preset.name}" }, onClick = recall)
-            MonitorSettingsActionPill("Delete", tint = MonitorPalette.muted, background = Color.Transparent,
+                    .semantics { contentDescription = "调用 ${preset.name}" }, onClick = recall)
+            MonitorSettingsActionPill("删除", tint = MonitorPalette.muted, background = Color.Transparent,
                 enabled = deleteEnabled, modifier = Modifier.testTag("monitor.settings.presets.delete")
-                    .semantics { contentDescription = "Delete ${preset.name}" }, onClick = delete)
+                    .semantics { contentDescription = "删除 ${preset.name}" }, onClick = delete)
         }
     }
 }

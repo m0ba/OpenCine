@@ -25,9 +25,9 @@ object CaptureFocusChoices {
     }
     fun track(label: String): Int? = when (label) {
         "AF-C" -> 0
-        "Showcase" -> 1
-        "Lock" -> 2
-        "Priority" -> 3
+        "展示" -> 1
+        "锁定" -> 2
+        "优先" -> 3
         else -> null
     }
 }
