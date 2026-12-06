@@ -46,23 +46,23 @@ public object RecordAll {
 
     /** While a group press runs. */
     public fun progress(direction: RecordDirection): String =
-        if (direction == RecordDirection.START) "Starting cameras…" else "Stopping cameras…"
+        if (direction == RecordDirection.START) "正在启动相机…" else "正在停止相机…"
 
     /** On each commanded camera until its outcome arrives. */
-    public const val WAITING: String = "Waiting for camera confirmation"
+    public const val WAITING: String = "正在等待相机确认"
 
     /** A camera, link or mode changed after the operator approved: nothing was sent. */
-    public const val CHANGED: String = "Cameras changed · try again"
+    public const val CHANGED: String = "相机已变化，请重试"
 
     /** One camera's note for its record outcome; `null` leaves the tile as it is (superseded). */
     public fun note(outcome: TargetOutcome, direction: RecordDirection): String? = when (outcome) {
-        TargetOutcome.Confirmed -> if (direction == RecordDirection.START) "Recording" else "Recording stopped"
+        TargetOutcome.Confirmed -> if (direction == RecordDirection.START) "Recording" else "录制已停止"
         is TargetOutcome.Rejected ->
-            if (outcome.rejection == CommandRejection.CameraRefused) "Recording command rejected · check camera"
-            else "Not sent · check camera"
-        is TargetOutcome.Failed -> "Not sent · check camera"
+            if (outcome.rejection == CommandRejection.CameraRefused) "录制命令被拒绝，请检查相机"
+            else "未发送，请检查相机"
+        is TargetOutcome.Failed -> "未发送，请检查相机"
         TargetOutcome.Superseded -> null
-        else -> "No confirmation · check camera"
+        else -> "未收到确认，请检查相机"
     }
 
     /** The group line: every target confirmed and every camera in the requested state, or how many did. */
@@ -70,7 +70,7 @@ public object RecordAll {
         val start = result.plan.direction == RecordDirection.START
         val targets = result.plan.targets.size
         return if (result.confirmed == targets && allMatch) {
-            if (start) "Recording on ${result.confirmed} cameras" else "Recording stopped"
+            if (start) "正在 ${result.confirmed} 台相机上录制" else "录制已停止"
         } else {
             "${result.confirmed} of $targets confirmed · check camera tiles"
         }

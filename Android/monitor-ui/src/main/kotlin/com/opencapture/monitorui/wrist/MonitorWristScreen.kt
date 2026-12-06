@@ -208,12 +208,12 @@ private fun MonitorWristRecordButton(
     val controlColor by
         animateColorAsState(
             if (isRecording) Color(0xFFE24040) else Color.White.copy(alpha = 0.6f),
-            label = "record ring",
+            label = "录制圆环",
         )
     val innerSize by
-        animateDpAsState(if (isRecording) 14.dp else 22.dp, label = "record glyph size")
+        animateDpAsState(if (isRecording) 14.dp else 22.dp, label = "录制图标大小")
     val innerCorner by
-        animateDpAsState(if (isRecording) 3.dp else 11.dp, label = "record glyph corner")
+        animateDpAsState(if (isRecording) 3.dp else 11.dp, label = "录制图标圆角")
     Box(
         modifier =
             Modifier.size(44.dp)
@@ -271,11 +271,11 @@ private fun MonitorWristBatteryReadout(reading: BatteryReading?, exhausted: Bool
                 if (reading.of > 10) {
                     Text("${reading.filled}/${reading.of}", color = tint, fontSize = 11.sp,
                         maxLines = 1, textAlign = TextAlign.End, modifier = Modifier.semantics {
-                            contentDescription = "Camera battery ${reading.filled} of ${reading.of} bars"
+                            contentDescription = "相机电量 ${reading.filled}/${reading.of} 格"
                         })
                 } else {
                     Row(horizontalArrangement = Arrangement.spacedBy(1.dp), modifier = Modifier.semantics {
-                        contentDescription = "Camera battery ${reading.filled} of ${reading.of} bars"
+                        contentDescription = "相机电量 ${reading.filled}/${reading.of} 格"
                     }) {
                         repeat(reading.of) { index ->
                             Box(Modifier.size(width = 2.5.dp, height = 7.dp).background(

@@ -172,7 +172,7 @@ fun LiveGimbalButton(
         modifier
             .size(LiveChromeMetrics.ZOOM_CHIP_DP.dp)
             .chromeClickable(enabled = !locked, onClick = onClick)
-            .semantics { contentDescription = "Gimbal controls" },
+            .semantics { contentDescription = "云台控制" },
         contentAlignment = Alignment.Center,
     ) {
         MonitorIcon(
@@ -216,7 +216,7 @@ fun LiveGimbalSheetHost(
         block()
     }
     MonitorInspector(
-        title = "Gimbal",
+        title = "云台",
         viewportWidth = layout.viewportWidth,
         viewportHeight = layout.viewportHeight,
         onDismiss = { model.liveGimbalPanel = LiveGimbalPanel.NONE },
@@ -237,8 +237,8 @@ fun LiveGimbalSheetHost(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text("Motion Control", style = LiveType.ui(11.5f, FontWeight.SemiBold))
-                    Text("${program.summary} · Experimental", color = LiveDesign.muted, style = LiveType.ui(9f))
+                    Text("体感控制", style = LiveType.ui(11.5f, FontWeight.SemiBold))
+                    Text("${program.summary} · 实验功能", color = LiveDesign.muted, style = LiveType.ui(9f))
                 }
                 MonitorIcon(MonitorIcon.CHEVRON_RIGHT, null, Modifier.size(15.dp), LiveDesign.accent)
             }
@@ -565,7 +565,7 @@ private fun LiveGimbalEditor(model: GimbalChromeHost, program: GimbalProgram, ru
     ) {
         Row(Modifier.fillMaxWidth().height(48.dp).padding(horizontal = 12.dp).testTag("motion.header"),
             verticalAlignment = Alignment.CenterVertically) {
-            Text("MOTION CONTROL", color = LiveDesign.text,
+            Text("体感控制", color = LiveDesign.text,
                 style = LiveType.ui(9f, FontWeight.SemiBold).copy(letterSpacing = 1.6.sp),
                 modifier = Modifier.weight(1f))
             Box(
@@ -576,7 +576,7 @@ private fun LiveGimbalEditor(model: GimbalChromeHost, program: GimbalProgram, ru
             ) {
                 MonitorIcon(
                     MonitorIcon.MINIMIZE,
-                    contentDescription = "Minimize",
+                    contentDescription = "最小化",
                     modifier = Modifier.size(16.dp),
                     tint = LiveDesign.text,
                 )
@@ -620,8 +620,8 @@ private fun LiveGimbalEditor(model: GimbalChromeHost, program: GimbalProgram, ru
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text("Loop", color = LiveDesign.text, style = LiveType.ui(13f, FontWeight.SemiBold))
-                    Text("Repeat back and forth until Stop.", color = LiveDesign.secondary, style = LiveType.ui(9.5f))
+                    Text("循环", color = LiveDesign.text, style = LiveType.ui(13f, FontWeight.SemiBold))
+                    Text("反复往返运行，直到停止。", color = LiveDesign.secondary, style = LiveType.ui(9.5f))
                 }
                 MonitorSwitchGraphic(program.loop)
             }
@@ -705,7 +705,7 @@ private fun waypointRow(
             if (set) {
                 Box(Modifier.size(44.dp).chromeClickable(onClick = { model.clearGimbalWaypoint(slot) }),
                     contentAlignment = Alignment.Center) {
-                    MonitorIcon(MonitorIcon.X, contentDescription = "Clear ${slot.letter}",
+                    MonitorIcon(MonitorIcon.X, contentDescription = "清除 ${slot.letter}",
                         modifier = Modifier.size(12.dp), tint = LiveDesign.muted)
                 }
             }
@@ -772,7 +772,7 @@ private fun LiveGimbalRunPill(model: GimbalChromeHost, program: GimbalProgram, r
         ) {
             MonitorIcon(
                 MonitorIcon.MAXIMIZE,
-                contentDescription = "Expand Motion Control",
+                contentDescription = "展开体感控制",
                 modifier = Modifier.size(16.dp),
                 tint = LiveDesign.text,
             )

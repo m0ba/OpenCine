@@ -443,7 +443,7 @@ internal fun AssistRows(model: OperatorSetupModel, state: OperatorSetupState, ap
         onToggle = { assist.toggle(MonitorAssistTool.EV) },
     )
 
-    MonitorSettingsRowCard(title = "Anamorphic Desqueeze", onReset = {
+    MonitorSettingsRowCard(title = "变形宽银幕还原", onReset = {
         assist.updateDesqueezeFactor(1.33)
         assist.selectDesqueezePreset(MonitorDesqueezePreset.X133)
         assist.updateDesqueezeDirection(MonitorDesqueezeDirection.HORIZONTAL)
@@ -466,7 +466,7 @@ internal fun AssistRows(model: OperatorSetupModel, state: OperatorSetupState, ap
             )
         }
         MonitorSettingsInlineRow("Choose look") {
-            MonitorSettingsActionPill(title = "Open", minimumTouchTarget = false, onClick = onOpenLut)
+            MonitorSettingsActionPill(title = "打开", minimumTouchTarget = false, onClick = onOpenLut)
         }
     }
 }
@@ -504,7 +504,7 @@ fun OperatorAssistCard(tool: MonitorAssistTool, assist: MonitorAssistState, help
 private fun FalseColorAssistCard(assist: MonitorAssistState, help: OperatorHelpCopy, transfer: MonitorTransfer, ceiling: ScopeClipSource,
     reset: () -> Unit, changed: () -> Unit) {
     MonitorSettingsRowCard(
-        title = "False Color",
+        title = "假色",
         onReset = reset,
     ) {
         MonitorSettingsInlineRow("Scale", help.FALSE_COLOR_SCALE, showTopDivider = false, stacked = true) {
@@ -513,11 +513,11 @@ private fun FalseColorAssistCard(assist: MonitorAssistState, help: OperatorHelpC
                 selected = assist.falseColorScale.menuLabel,
             ) { label -> assist.setFalseColor(scale = MonitorFalseColorSelection.fromMenuLabel(label)); changed() }
         }
-        MonitorSettingsInlineRow(title = "Reference key", stacked = true) {
+        MonitorSettingsInlineRow(title = "参考图例", stacked = true) {
             FalseColorKey(assist.falseColorScale, transfer, ceiling)
         }
         MonitorSettingsSwitchInlineRow(
-            title = "Reference Display",
+            title = "参考显示",
             isOn = assist.falseColorReference,
             help = help.FALSE_COLOR_REFERENCE,
             stacked = true,
@@ -564,7 +564,7 @@ private fun FalseColorKey(scale: MonitorFalseColorSelection, transfer: MonitorTr
 @Composable
 private fun PeakingAssistCard(assist: MonitorAssistState, help: OperatorHelpCopy, host: AssistHost, reset: () -> Unit, changed: () -> Unit) {
     MonitorSettingsRowCard(
-        title = "Peaking",
+        title = "峰值对焦",
         onReset = reset,
     ) {
         MonitorSettingsInlineRow("Sensitivity", help.PEAKING_SENSITIVITY, showTopDivider = false, stacked = true) {
@@ -585,7 +585,7 @@ private fun PeakingAssistCard(assist: MonitorAssistState, help: OperatorHelpCopy
 private fun ZebraAssistCard(assist: MonitorAssistState, help: OperatorHelpCopy, host: AssistHost, transfer: MonitorTransfer, ceiling: ScopeClipSource,
     reset: () -> Unit, changed: () -> Unit) {
     MonitorSettingsRowCard(
-        title = "Zebra",
+        title = "斑马纹",
         onReset = reset,
     ) {
         MonitorSettingsInlineRow("Units", help.ZEBRA_UNITS, showTopDivider = false, stacked = true) {
@@ -595,7 +595,7 @@ private fun ZebraAssistCard(assist: MonitorAssistState, help: OperatorHelpCopy, 
         }
         val maximum = ZebraEditor.editorMaximum(assist.zebraUnit)
         ZebraZoneRow(
-            title = "Highlight",
+            title = "高光",
             help = help.ZEBRA_HIGHLIGHT,
             enabled = assist.zebraHighlight,
             value = ZebraEditor.displayValue(assist.zebraHighlightIRE, assist.zebraUnit, transfer, ceiling),
@@ -607,7 +607,7 @@ private fun ZebraAssistCard(assist: MonitorAssistState, help: OperatorHelpCopy, 
             onColor = { assist.setZebraHighlight(color = MonitorZebraPaint.fromPersisted(it)); changed() },
         )
         ZebraZoneRow(
-            title = "Midtone",
+            title = "中灰",
             help = help.ZEBRA_MIDTONE,
             enabled = assist.zebraMidtone,
             value = ZebraEditor.displayValue(assist.zebraMidtoneIRE, assist.zebraUnit, transfer, ceiling),
@@ -636,7 +636,7 @@ private fun ZebraZoneRow(
 ) {
     MonitorSettingsSwitchInlineRow(title = title, help = help, isOn = enabled, onToggle = onEnabled)
     Column(Modifier.padding(start = 14.dp).alpha(if (enabled) 1f else 0.4f)) {
-        MonitorSettingsInlineRow(title = "Threshold") {
+        MonitorSettingsInlineRow(title = "阈值") {
             MonitorSettingsValueSlider(
                 value = value.coerceIn(0, maximum),
                 range = 0..maximum,
@@ -646,7 +646,7 @@ private fun ZebraZoneRow(
                 modifier = Modifier.semantics { contentDescription = "$title threshold" },
             )
         }
-        MonitorSettingsInlineRow(title = "Colour") {
+        MonitorSettingsInlineRow(title = "颜色") {
             MonitorSettingsColorDots(dots = palette, selectedName = selectedColor, onSelect = onColor)
         }
     }
@@ -655,7 +655,7 @@ private fun ZebraZoneRow(
 @Composable
 private fun WaveformAssistCard(assist: MonitorAssistState, help: OperatorHelpCopy, reset: () -> Unit, changed: () -> Unit) {
     MonitorSettingsRowCard(
-        title = "Waveform",
+        title = "波形",
         onReset = reset,
     ) {
         MonitorSettingsInlineRow("Mode", showTopDivider = false, stacked = true) {
@@ -673,7 +673,7 @@ private fun WaveformAssistCard(assist: MonitorAssistState, help: OperatorHelpCop
 @Composable
 private fun ParadeAssistCard(assist: MonitorAssistState, help: OperatorHelpCopy, reset: () -> Unit, changed: () -> Unit) {
     MonitorSettingsRowCard(
-        title = "Parade",
+        title = "RGB 波形",
         onReset = reset,
     ) {
         MonitorSettingsInlineRow("Mode", showTopDivider = false, stacked = true) {
@@ -691,7 +691,7 @@ private fun ParadeAssistCard(assist: MonitorAssistState, help: OperatorHelpCopy,
 @Composable
 private fun HistogramAssistCard(assist: MonitorAssistState, reset: () -> Unit, changed: () -> Unit) {
     MonitorSettingsRowCard(
-        title = "Histogram",
+        title = "直方图",
         onReset = reset,
     ) {
         MonitorSettingsSwitchInlineRow(
@@ -710,7 +710,7 @@ private fun HistogramAssistCard(assist: MonitorAssistState, reset: () -> Unit, c
 @Composable
 private fun VectorscopeAssistCard(assist: MonitorAssistState, help: OperatorHelpCopy, reset: () -> Unit, changed: () -> Unit) {
     MonitorSettingsRowCard(
-        title = "Vectorscope",
+        title = "矢量示波器",
         onReset = reset,
     ) {
         MonitorSettingsInlineRow("Trace Zoom", help.VECTORSCOPE_ZOOM, showTopDivider = false, stacked = true) {
@@ -726,7 +726,7 @@ private fun VectorscopeAssistCard(assist: MonitorAssistState, help: OperatorHelp
 
 @Composable
 private fun TrafficLightsAssistCard(assist: MonitorAssistState, help: OperatorHelpCopy, reset: () -> Unit, changed: () -> Unit) {
-    MonitorSettingsRowCard(title = "Traffic Lights", onReset = reset) {
+    MonitorSettingsRowCard(title = "信号灯", onReset = reset) {
         MonitorSettingsInlineRow(
             title = HistogramAssist.COMPENSATION_TITLE,
             help = help.TRAFFIC_LIGHTS_COMPENSATION,
@@ -757,9 +757,9 @@ private fun ScopeGuideRows(guides: MonitorScopeGuides, onChange: (MonitorScopeGu
 @Composable
 fun OperatorDisplayRows(model: OperatorSetupModel, state: OperatorSetupState, app: OperatorSetupApp) {
     val view = LocalView.current
-    MonitorSettingsRowCard(title = "Panel") {
+    MonitorSettingsRowCard(title = "显示面板") {
         MonitorSettingsSwitchInlineRow(
-            title = "HDR display",
+            title = "HDR 显示",
             help = app.help.HDR_DISPLAY,
             showTopDivider = false,
             isOn = model.hdrDisplay,

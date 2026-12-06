@@ -71,27 +71,27 @@ public fun WatcherBrowse(
     Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text("Watch a feed", style = MonitorTypography.text(22f, FontWeight.Bold), color = MonitorPalette.text)
-            TextButton(onClick = host::stopWatching) { Text("Close") }
+            Text("观看共享画面", style = MonitorTypography.text(22f, FontWeight.Bold), color = MonitorPalette.text)
+            TextButton(onClick = host::stopWatching) { Text("关闭") }
         }
         Text(networkInstructions, style = MonitorTypography.text(13f), color = MonitorPalette.muted)
-        Text("Already joined? Choose the shared feed below. Keep the camera connection inside the app on the sharing phone only.",
+        Text("已经加入？请在下方选择共享画面。相机连接只能保留在分享手机的应用内。",
             style = MonitorTypography.text(13f), color = MonitorPalette.muted)
-        Button(onClick = host::startWatcherBrowse) { Text("Find shared feeds") }
+        Button(onClick = host::startWatcherBrowse) { Text("查找共享画面") }
         when (val status = host.watcherJoinStatus) {
             WatcherJoinStatus.NeedsPasscode -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("This feed needs a passcode.", style = MonitorTypography.text(14f, FontWeight.Medium), color = MonitorPalette.text)
+                Text("此画面需要访问密码。", style = MonitorTypography.text(14f, FontWeight.Medium), color = MonitorPalette.text)
                 host.watcherPasscodeError?.let { Text(it, color = MonitorPalette.recording) }
                 OutlinedTextField(value = passcode, onValueChange = { passcode = it },
-                    label = { Text("Passcode") }, singleLine = true,
+                    label = { Text("访问密码") }, singleLine = true,
                     visualTransformation = PasswordVisualTransformation(),
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Go),
                     keyboardActions = KeyboardActions(onGo = { join() }))
-                Button(onClick = join, enabled = MonitorWatcherPasscodeRule.answer(passcode) != null) { Text("Join") }
+                Button(onClick = join, enabled = MonitorWatcherPasscodeRule.answer(passcode) != null) { Text("加入") }
             }
             is WatcherJoinStatus.Failed -> Text(status.message, color = MonitorPalette.recording)
-            is WatcherJoinStatus.Reconnecting -> Text("Reconnecting… ${status.attempt} of ${status.maximum}", color = MonitorPalette.muted)
-            WatcherJoinStatus.Connecting -> Text("Joining…", color = MonitorPalette.muted)
+            is WatcherJoinStatus.Reconnecting -> Text("正在重新连接… ${status.attempt}/${status.maximum}", color = MonitorPalette.muted)
+            WatcherJoinStatus.Connecting -> Text("正在加入…", color = MonitorPalette.muted)
             else -> Unit
         }
         if (host.watcherFeeds.isEmpty()) {

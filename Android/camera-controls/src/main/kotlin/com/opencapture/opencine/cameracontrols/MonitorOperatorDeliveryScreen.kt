@@ -252,14 +252,14 @@ fun <C, F, P, X, H> MonitorOperatorDeliveryPopupOverlay(
                     else MonitorIcon(MonitorIcon.SHARE, null, Modifier.size(18.dp), MonitorPalette.text) })
         }
     }
-    if (showCreate) AlertDialog(onDismissRequest = { showCreate = false }, title = { Text("New $serviceName project") },
-        text = { Column { Text("Creates a blank project in your workspace."); TextField(name, { name = it }, label = { Text("Project name") }) } },
-        confirmButton = { TextButton(enabled = name.trim().isNotEmpty(), onClick = { val captured = name; name = ""; showCreate = false; model.createProject(captured) }) { Text("Create") } },
-        dismissButton = { TextButton(onClick = { name = ""; showCreate = false }) { Text("Cancel") } })
-    if (showHop) AlertDialog(onDismissRequest = { showHop = false }, title = { Text("Leave camera Wi-Fi?") },
-        text = { Text("We'll hop to home Wi-Fi or cellular so you can sign in and pick a project. The camera reconnects automatically when you're done.") },
-        confirmButton = { TextButton(onClick = { showHop = false; model.hopToInternet() }) { Text("Hop") } },
-        dismissButton = { TextButton(onClick = { showHop = false }) { Text("Cancel") } })
+    if (showCreate) AlertDialog(onDismissRequest = { showCreate = false }, title = { Text("新建 $serviceName 项目") },
+        text = { Column { Text("在你的工作区创建空白项目。"); TextField(name, { name = it }, label = { Text("项目名称") }) } },
+        confirmButton = { TextButton(enabled = name.trim().isNotEmpty(), onClick = { val captured = name; name = ""; showCreate = false; model.createProject(captured) }) { Text("创建") } },
+        dismissButton = { TextButton(onClick = { name = ""; showCreate = false }) { Text("取消") } })
+    if (showHop) AlertDialog(onDismissRequest = { showHop = false }, title = { Text("离开相机 Wi-Fi？") },
+        text = { Text("将切换到家庭 Wi-Fi 或移动网络，以便登录并选择项目。完成后相机会自动重新连接。") },
+        confirmButton = { TextButton(onClick = { showHop = false; model.hopToInternet() }) { Text("切换") } },
+        dismissButton = { TextButton(onClick = { showHop = false }) { Text("取消") } })
 }
 
 /**

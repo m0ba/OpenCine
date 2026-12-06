@@ -101,15 +101,15 @@ public fun ManualProblemReportDialog(
     if (!manualReport.isConfigured()) {
         AlertDialog(
             onDismissRequest = onClose,
-            title = { Text("Report unavailable", color = MonitorPalette.text) },
+            title = { Text("报告功能不可用", color = MonitorPalette.text) },
             text = {
                 Text(
-                    "This build cannot send a report. Use Share Diagnostics in the pairing menu, or Diagnostic options in System, to save a diagnostic report.",
+                    "此版本无法发送报告。可在配对菜单中使用“分享诊断”，或在“系统”中的“诊断选项”里保存诊断报告。",
                     color = MonitorPalette.muted,
                 )
             },
             confirmButton = {
-                TextButton(onClick = onClose) { Text("OK", color = MonitorPalette.accent) }
+                TextButton(onClick = onClose) { Text("确定", color = MonitorPalette.accent) }
             },
             containerColor = MonitorPalette.surface,
         )
@@ -226,12 +226,12 @@ public fun ManualProblemReportDialog(
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Text(
-                "Report a problem",
+                "报告问题",
                 style = MonitorTypography.text(16f, FontWeight.SemiBold),
                 color = MonitorPalette.text,
             )
             Text(
-                "Tell us what happened. Technical details stay off unless you include them. You can attach up to three photos. Sending does not turn on automatic reports.",
+                "请描述遇到的问题。除非主动勾选，否则不会附带技术信息。最多可附加三张照片。发送报告不会开启自动报告。",
                 style = MonitorTypography.text(12f, FontWeight.Normal),
                 color = MonitorPalette.muted,
             )
@@ -242,7 +242,7 @@ public fun ManualProblemReportDialog(
                     color = MonitorPalette.accent,
                 )
                 Text(
-                    "Discard the queued report before sending another.",
+                    "请先舍弃待发送的报告，再发送新报告。",
                     style = MonitorTypography.text(12f, FontWeight.Normal),
                     color = MonitorPalette.muted,
                 )
@@ -261,7 +261,7 @@ public fun ManualProblemReportDialog(
                     value = message,
                     onValueChange = { message = it.take(ManualProblemReport.MESSAGE_MAX) },
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text("What happened?") },
+                    label = { Text("发生了什么？") },
                     supportingText = {
                         Text("${message.length}/${ManualProblemReport.MESSAGE_MAX}", color = MonitorPalette.faint)
                     },
@@ -273,7 +273,7 @@ public fun ManualProblemReportDialog(
                     value = email,
                     onValueChange = { email = it.take(ManualProblemReport.EMAIL_MAX) },
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text("Reply email (optional)") },
+                    label = { Text("回复邮箱（可选）") },
                     supportingText = {
                         Text("${email.length}/${ManualProblemReport.EMAIL_MAX}", color = MonitorPalette.faint)
                     },
@@ -289,12 +289,12 @@ public fun ManualProblemReportDialog(
                 ) {
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Text(
-                            "Include technical details",
+                            "附带技术信息",
                             style = MonitorTypography.text(13f, FontWeight.SemiBold),
                             color = MonitorPalette.text,
                         )
                         Text(
-                            "Off by default. Review the preview before sending. App and device versions, connection events and errors. No footage.",
+                            "默认关闭。发送前请查看预览。内容包含应用与设备版本、连接事件和错误，不包含视频。",
                             style = MonitorTypography.text(11f, FontWeight.Normal),
                             color = MonitorPalette.muted,
                         )
@@ -303,7 +303,7 @@ public fun ManualProblemReportDialog(
                 }
                 if (includeTech && preview.isNotEmpty()) {
                     Text(
-                        "Technical details preview",
+                        "技术信息预览",
                         style = MonitorTypography.text(11f, FontWeight.SemiBold),
                         color = MonitorPalette.muted,
                     )
@@ -319,12 +319,12 @@ public fun ManualProblemReportDialog(
                     )
                 }
                 Text(
-                    "Photos or screenshots (optional)",
+                    "照片或截图（可选）",
                     style = MonitorTypography.text(13f, FontWeight.SemiBold),
                     color = MonitorPalette.text,
                 )
                 Text(
-                    "Choose up to 3 images you have permission to share. Location metadata is removed. Not taken automatically. Images are sent only with this report.",
+                    "最多选择 3 张你有权分享的图片。位置元数据会被移除，应用不会自动拍摄，图片仅随本报告发送。",
                     style = MonitorTypography.text(11f, FontWeight.Normal),
                     color = MonitorPalette.muted,
                 )
@@ -339,7 +339,7 @@ public fun ManualProblemReportDialog(
                 }
                 if (preparingImages) {
                     Text(
-                        "Preparing images…",
+                        "正在准备图片…",
                         style = MonitorTypography.text(11f, FontWeight.Normal),
                         color = MonitorPalette.muted,
                     )
@@ -352,7 +352,7 @@ public fun ManualProblemReportDialog(
                     ) {
                         Image(
                             bitmap = draft.preview.asImageBitmap(),
-                            contentDescription = "Selected photo ${index + 1}",
+                            contentDescription = "已选照片 ${index + 1}",
                             modifier =
                                 Modifier
                                     .width(72.dp)
@@ -375,7 +375,7 @@ public fun ManualProblemReportDialog(
                 }
             }
             Text(
-                "OpenCapture receives this through Sentry. Sending does not turn on automatic reports. Only share images you have permission to send. Do not include passwords or other sensitive information.",
+                "OpenCapture 通过 Sentry 接收此报告。发送不会开启自动报告。请仅分享你有权发送的图片，不要包含密码或其他敏感信息。",
                 style = MonitorTypography.text(11f, FontWeight.Normal),
                 color = MonitorPalette.muted,
             )
@@ -388,9 +388,9 @@ public fun ManualProblemReportDialog(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 TextButton(onClick = onPrivacy) {
-                    Text("Reporting Privacy", color = MonitorPalette.muted)
+                    Text("报告隐私说明", color = MonitorPalette.muted)
                 }
-                SettingsActionPill("Cancel", tint = MonitorPalette.muted, background = MonitorPalette.faint.copy(alpha = 0.2f), onClick = onClose)
+                SettingsActionPill("取消", tint = MonitorPalette.muted, background = MonitorPalette.faint.copy(alpha = 0.2f), onClick = onClose)
                 if (report.allowsNewSubmit) {
                     SettingsActionPill("Send report", enabled = !sendBlocked) {
                         if (sendBlocked) return@SettingsActionPill
@@ -463,12 +463,12 @@ public fun AutomaticReportsPrompt(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Text(
-                    "Help improve $product",
+                    "帮助改进 $product",
                     style = MonitorTypography.text(21f, FontWeight.SemiBold),
                     color = MonitorPalette.text,
                 )
                 Text(
-                    "Optional crash, error and feed-dropout reports are used only to improve app stability and reliability. Sent to OpenCapture through Sentry. Automatic reports exclude all images. No footage, screenshots or GPS location. You can change this in System.",
+                    "可选的崩溃、错误和画面中断报告仅用于改善应用稳定性与可靠性，通过 Sentry 发送给 OpenCapture。自动报告不包含任何图片、视频、截图或 GPS 位置。可在“系统”中更改该设置。",
                     style = MonitorTypography.text(14f, FontWeight.Normal),
                     color = MonitorPalette.muted,
                 )
@@ -480,7 +480,7 @@ public fun AutomaticReportsPrompt(
                     contentAlignment = Alignment.CenterStart,
                 ) {
                     Text(
-                        "Reporting privacy",
+                        "报告隐私",
                         style = MonitorTypography.text(14f, FontWeight.Normal),
                         color = MonitorPalette.accent,
                     )
@@ -500,7 +500,7 @@ public fun AutomaticReportsPrompt(
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(
-                            "Enable automatic reports",
+                            "启用自动报告",
                             style = MonitorTypography.text(14f, FontWeight.SemiBold),
                             color = MonitorPalette.accent,
                             textAlign = TextAlign.Center,
@@ -517,7 +517,7 @@ public fun AutomaticReportsPrompt(
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(
-                            "Not now",
+                            "暂不",
                             style = MonitorTypography.text(14f, FontWeight.SemiBold),
                             color = MonitorPalette.muted,
                             textAlign = TextAlign.Center,

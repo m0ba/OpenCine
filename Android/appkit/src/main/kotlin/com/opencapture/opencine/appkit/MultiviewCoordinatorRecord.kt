@@ -221,29 +221,29 @@ public fun <Camera, Link : MultiviewMemberLink<Camera>> MultiviewCoordinator<Cam
     val recording = recordingActive(slot)
     val actions = mutableListOf(
         MultiviewCameraAction(
-            MultiviewCameraAction.LIVE_VIEW, "Live View",
+            MultiviewCameraAction.LIVE_VIEW, "实时画面",
             enabled = member.controlHost != null && !member.recovering,
         ),
         MultiviewCameraAction(
-            MultiviewCameraAction.RECORD, if (recording == true) "Stop recording" else "Start recording",
+            MultiviewCameraAction.RECORD, if (recording == true) "停止录制" else "开始录制",
             MultiviewCameraAction.Kind.RECORD,
             enabled = member.recordingAvailable && !member.recordingBusy && !groupRecordingBusy && !closing,
         ),
         MultiviewCameraAction(
-            MultiviewCameraAction.LUT, if (member.lutEnabled) "Disable Auto LUT" else "Enable Auto LUT",
+            MultiviewCameraAction.LUT, if (member.lutEnabled) "关闭自动 LUT" else "开启自动 LUT",
             enabled = preview,
         ),
     )
     if (preview || member.failureMessage != null) {
-        actions += MultiviewCameraAction(MultiviewCameraAction.RECONNECT, "Reconnect", enabled = settled, closes = true)
+        actions += MultiviewCameraAction(MultiviewCameraAction.RECONNECT, "重新连接", enabled = settled, closes = true)
     }
     if (offersExperimentalJoin && member.failureMessage != null && !member.experimental && member.identity == null) {
         actions += MultiviewCameraAction(
-            MultiviewCameraAction.EXPERIMENTAL, "Try experimental shared Wi-Fi", enabled = settled, closes = true,
+            MultiviewCameraAction.EXPERIMENTAL, "尝试实验性共享 Wi-Fi", enabled = settled, closes = true,
         )
     }
     actions += MultiviewCameraAction(
-        MultiviewCameraAction.REMOVE, "Remove camera", MultiviewCameraAction.Kind.DESTRUCTIVE,
+        MultiviewCameraAction.REMOVE, "移除相机", MultiviewCameraAction.Kind.DESTRUCTIVE,
         enabled = !(busy || member.connecting || groupRecordingBusy || member.recordingBusy || closing),
     )
     val note = member.recordingNote
@@ -266,9 +266,9 @@ public fun <Camera, Link : MultiviewMemberLink<Camera>> MultiviewCoordinator<Cam
         status = if (showsStatus) {
             MultiviewTileStatus(
                 text = when {
-                    member.recovering -> "Restoring picture…"
+                    member.recovering -> "正在恢复画面…"
                     member.failureMessage == null -> member.status
-                    else -> "Connection failed · Options"
+                    else -> "连接失败 · 选项"
                 },
                 detail = member.failureMessage ?: member.status,
                 inProgress = member.recovering || (member.failureMessage == null && !member.networkVerified),
@@ -279,7 +279,7 @@ public fun <Camera, Link : MultiviewMemberLink<Camera>> MultiviewCoordinator<Cam
         detail = member.status,
         failure = member.failureMessage,
         footnote = if (member.networkVerified && !preview) {
-            "Remove this camera to enable group recording for your other cameras."
+            "移除此相机后，可为其他相机启用群组录制。"
         } else {
             null
         },

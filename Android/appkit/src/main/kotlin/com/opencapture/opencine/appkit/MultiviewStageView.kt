@@ -432,7 +432,7 @@ private fun DisplayButton(clean: Boolean, modifier: Modifier, feedback: () -> Un
     Column(
         modifier.glass(ControlShape).monitorChromeClickable(onClickFeedback = feedback, onClick = onClick)
             .semantics {
-                contentDescription = "Change display mode"
+                contentDescription = "切换显示模式"
                 stateDescription = if (clean) "Clean" else "Live"
                 role = Role.Button
             },
@@ -440,7 +440,7 @@ private fun DisplayButton(clean: Boolean, modifier: Modifier, feedback: () -> Un
         verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
     ) {
         Text(
-            "DISP", color = if (clean) Color.White else MonitorPalette.muted,
+            "显示", color = if (clean) Color.White else MonitorPalette.muted,
             style = MonitorTypography.text(12f, FontWeight.Bold).copy(letterSpacing = 0.4.sp),
         )
         Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
@@ -543,7 +543,7 @@ public fun MultiviewRecordConfirmation(
                         color = if (stopping) MonitorPalette.recording else MonitorPalette.accent)
                 }
                 TextButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth()) {
-                    Text("Cancel", color = MonitorPalette.muted)
+                    Text("取消", color = MonitorPalette.muted)
                 }
             }
         }
@@ -591,7 +591,7 @@ private fun TileView(
                         onTap = { current.select(index) },
                     )
                 }.semantics {
-                    contentDescription = "Select camera ${MultiviewTile.letter(index)}, ${tile.name}"
+                    contentDescription = "选择相机 ${MultiviewTile.letter(index)}：${tile.name}"
                     stateDescription = if (focused) "Selected" else "Not selected"
                     role = Role.Button
                     if (enabled) onClick { actions.select(index); true }
@@ -641,7 +641,7 @@ private fun TileView(
                 StatusCard(tile, actions, index, Modifier.align(Alignment.Center))
             }
         } else {
-            // Center stage offers "Add camera" on the big tile while it is empty.
+            // Center stage offers "添加相机" on the big tile while it is empty.
             val addSlot = selected.takeIf {
                 arrangement == MultiviewArrangement.CENTER_STAGE && it in tiles.indices && tiles[it] == null
             } ?: tiles.indexOfFirst { it == null }
@@ -651,12 +651,12 @@ private fun TileView(
                         .monitorChromeClickable(
                             enabled = enabled && !busy && !groupBusy, onClickFeedback = actions.feedback,
                         ) { actions.add(index) }
-                        .semantics { contentDescription = "Add camera"; role = Role.Button },
+                        .semantics { contentDescription = "添加相机"; role = Role.Button },
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(5.dp, Alignment.CenterVertically),
                 ) {
                     MonitorIcon(MonitorIcon.PLUS, null, Modifier.size(if (compact) 24.dp else 34.dp), MonitorPalette.muted)
-                    Text("Add camera", color = MonitorPalette.muted,
+                    Text("添加相机", color = MonitorPalette.muted,
                         style = MonitorTypography.text(if (compact) 10f else 14f, FontWeight.SemiBold))
                 }
             } else if (!clean) {
@@ -689,7 +689,7 @@ private fun CameraMenuHeader(tile: MultiviewTile) {
     Column(Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
         Text(tile.name, style = MonitorTypography.text(14f, FontWeight.SemiBold))
         Text(tile.model, style = MonitorTypography.text(12f))
-        Text("TC ${tile.timecode ?: MultiviewTally.UNAVAILABLE}", style = MonitorTypography.readout(12f))
+        Text("时码 ${tile.timecode ?: MultiviewTally.UNAVAILABLE}", style = MonitorTypography.readout(12f))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             MonitorBatteryOutlineRow(tile.battery ?: -1, tile.charging, camera = true, tile.batteryBars, tile.batteryBarCount)
             Text(tile.storage, style = MonitorTypography.text(12f))
@@ -784,7 +784,7 @@ private fun TileOverlay(
                     .background(Color.Black.copy(alpha = 0.8f), RoundedCornerShape(8.dp))
                     .monitorChromeClickable(enabled = enabled, onClickFeedback = feedback, onClick = onOptions)
                     .semantics {
-                        contentDescription = "${status.text} Camera ${MultiviewTile.letter(index)} options"
+                        contentDescription = "${status.text}，相机 ${MultiviewTile.letter(index)} 选项"
                         role = Role.Button
                     }
                     .padding(horizontal = 8.dp),
@@ -841,8 +841,8 @@ private fun TileChrome(
                     val timecode = tile.timecode ?: MultiviewTally.UNAVAILABLE
                     Text(tile.model, color = Color.White.copy(alpha = 0.7f), style = MonitorTypography.text(small),
                         maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text("TC $timecode", color = Color.White, style = MonitorTypography.readout(small),
-                        maxLines = 1, modifier = Modifier.semantics { contentDescription = "Timecode $timecode" })
+                    Text("时码 $timecode", color = Color.White, style = MonitorTypography.readout(small),
+                        maxLines = 1, modifier = Modifier.semantics { contentDescription = "时码 $timecode" })
                 }
             }
         }
@@ -850,7 +850,7 @@ private fun TileChrome(
         Box(
             Modifier.align(Alignment.TopEnd).size(44.dp)
                 .monitorChromeClickable(enabled = enabled, onClickFeedback = actions.feedback, onClick = onOptions)
-                .semantics { contentDescription = "Camera $letter options"; role = Role.Button },
+                .semantics { contentDescription = "相机 $letter 选项"; role = Role.Button },
             contentAlignment = Alignment.TopEnd,
         ) {
             MonitorIcon(MonitorIcon.ELLIPSIS, null, Modifier.padding(top = edge, end = edge).size(20.dp), Color.White)
@@ -871,7 +871,7 @@ private fun TileChrome(
                 BatteryPill(tile.battery, tile.batteryBars, tile.batteryBarCount)
                 Text(tile.storage, color = Color.White, style = MonitorTypography.readout(small), maxLines = 1,
                     modifier = (if (values == null) Modifier.weight(1f) else Modifier)
-                        .semantics { contentDescription = "Storage ${tile.storage}" })
+                        .semantics { contentDescription = "存储 ${tile.storage}" })
                 if (values != null) {
                     // Inline with both sides; the values take what is left over.
                     Row(Modifier.weight(1f),
@@ -957,7 +957,7 @@ public fun MultiviewCameraPicker(
             Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text("Add camera", color = MonitorPalette.text, style = MonitorTypography.text(20f, FontWeight.SemiBold),
+            Text("添加相机", color = MonitorPalette.text, style = MonitorTypography.text(20f, FontWeight.SemiBold),
                 modifier = Modifier.weight(1f))
             Box(
                 Modifier.heightIn(min = 44.dp).widthIn(min = 64.dp)
@@ -965,7 +965,7 @@ public fun MultiviewCameraPicker(
                     .semantics { role = Role.Button },
                 contentAlignment = Alignment.CenterStart,
             ) {
-                Text("Cancel", color = MonitorPalette.accent, style = MonitorTypography.text(16f))
+                Text("取消", color = MonitorPalette.accent, style = MonitorTypography.text(16f))
             }
         }
         val pickerScroll = rememberScrollState()

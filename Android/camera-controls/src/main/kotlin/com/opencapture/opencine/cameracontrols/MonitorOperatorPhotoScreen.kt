@@ -152,7 +152,7 @@ public fun <P> MonitorOperatorPhotoScreen(library: MonitorMediaLibraryModel<P>, 
                     MonitorInteractivePicture(state.presentation, width, height, feed, Modifier.fillMaxSize(),
                         enabled = model.isCurrent && !coverPresented && assist.configureTool == null && state.deleteRequestID == null,
                         onTransform = { transform = it },
-                        contentDescription = "Photo preview for ${displayRecord.asset.filename}") {
+                        contentDescription = "${displayRecord.asset.filename} 的照片预览") {
                             Image(shown.asImageBitmap(), null, contentScale = ContentScale.FillBounds,
                                 modifier = Modifier.fillMaxSize().graphicsLayer {
                                     scaleX = if (mirrorX) -1f else 1f; scaleY = if (mirrorY) -1f else 1f
@@ -166,7 +166,7 @@ public fun <P> MonitorOperatorPhotoScreen(library: MonitorMediaLibraryModel<P>, 
                 Column(Modifier.align(Alignment.Center).clip(MediaCornerShape).mediaGlass(MediaCornerShape).padding(24.dp),
                     horizontalAlignment = Alignment.CenterHorizontally) {
                     CircularProgressIndicator(color = LiveDesign.accent)
-                    Text("Preparing image…", color = LiveDesign.muted, style = LiveType.ui(14f, FontWeight.Medium))
+                    Text("正在准备图片…", color = LiveDesign.muted, style = LiveType.ui(14f, FontWeight.Medium))
                 }
             }
             scrims()
@@ -181,10 +181,10 @@ public fun <P> MonitorOperatorPhotoScreen(library: MonitorMediaLibraryModel<P>, 
                         maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
                     if (model.variants.size > 1) photoVariantChoices(model.variants, displayRecord.asset.id,
                         !state.variantSwitching && model.isCurrent) { model.selectVariant(it, loaders, policy) }
-                    if (collection.isNotEmpty() && model.canDelete(operations)) Text("Delete all",
+                    if (collection.isNotEmpty() && model.canDelete(operations)) Text("全部删除",
                         style = LiveType.ui(13f, FontWeight.SemiBold), color = Color(0xFFFF5A54),
                         modifier = Modifier
-                            .semantics { contentDescription = "Delete the whole burst series"; role = Role.Button }
+                            .semantics { contentDescription = "删除整个连拍组"; role = Role.Button }
                             .chromeClickable { model.requestDelete(operations, collection) }.padding(8.dp))
                     if (model.canDelete(operations))
                         MediaCircleIconButton(MonitorIcon.TRASH, "Delete photo from the camera card",
@@ -246,7 +246,7 @@ public fun <P> MonitorOperatorPhotoScreen(library: MonitorMediaLibraryModel<P>, 
                     else if (deletedReturning == null) (deleted ?: close)()
                 } })
             state.failure?.let { message -> AlertDialog(onDismissRequest = model::dismissFailure, text = { Text(message) },
-                confirmButton = { TextButton(model::dismissFailure) { Text("OK") } }) }
+                confirmButton = { TextButton(model::dismissFailure) { Text("确定") } }) }
         }
     }
 }
@@ -256,7 +256,7 @@ public fun <P> MonitorOperatorPhotoScreen(library: MonitorMediaLibraryModel<P>, 
     select: (com.opencapture.opencine.media.MediaAssetID) -> Unit) {
     Row(Modifier.background(Color.Black.copy(alpha = 0.35f), androidx.compose.foundation.shape.CircleShape).padding(2.dp)
         .semantics {
-            contentDescription = "Photo format"
+            contentDescription = "照片格式"
             stateDescription = choices.firstOrNull { it.id == selected }?.label.orEmpty()
         },
         horizontalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -265,7 +265,7 @@ public fun <P> MonitorOperatorPhotoScreen(library: MonitorMediaLibraryModel<P>, 
                 style = LiveType.mono(10f, FontWeight.Bold),
                 modifier = Modifier.background(if (choice.id == selected) LiveDesign.accentDim else Color.Transparent,
                     androidx.compose.foundation.shape.CircleShape)
-                    .semantics { contentDescription = "Show ${choice.label}"; role = Role.Button }
+                    .semantics { contentDescription = "显示 ${choice.label}"; role = Role.Button }
                     .chromeClickable(enabled) { select(choice.id) }
                     .padding(horizontal = 10.dp, vertical = 6.dp))
         }
