@@ -48,31 +48,31 @@ public extension StreamServicePreset {
             id: "twitch", displayName: "Twitch",
             serverURL: "rtmps://ingest.global-contribute.live-video.net/app", requiresServerEntry: false,
             maxVideoBitrateBps: 6_000_000, aspect: .landscape16x9,
-            keyHint: "In Twitch, open Creator Dashboard, Settings, Stream, and copy the Primary Stream key."),
+            keyHint: "在 Twitch 中打开 Creator Dashboard，依次进入 Settings、Stream，然后复制 Primary Stream key。"),
         StreamServicePreset(
             id: "youtube", displayName: "YouTube",
             serverURL: "rtmps://a.rtmps.youtube.com/live2", requiresServerEntry: false,
             maxVideoBitrateBps: nil, aspect: .landscape16x9,
-            keyHint: "In YouTube Studio, choose Create, Go live, then the Stream tab, and copy the stream key."),
+            keyHint: "在 YouTube Studio 中选择“创建”→“开始直播”，进入“直播”标签页后复制直播密钥。"),
         StreamServicePreset(
             id: "facebook", displayName: "Facebook",
             serverURL: "rtmps://rtmp-api.facebook.com:443/rtmp/", requiresServerEntry: false,
             maxVideoBitrateBps: 6_000_000, aspect: .landscape16x9,
-            keyHint: "In Facebook Live Producer, choose Streaming software and copy the stream key."),
+            keyHint: "在 Facebook Live Producer 中选择“直播软件”，然后复制直播密钥。"),
         StreamServicePreset(
             id: "instagram", displayName: "Instagram",
             serverURL: nil, requiresServerEntry: true,
             maxVideoBitrateBps: 6_000_000, aspect: .portrait9x16,
-            keyHint: "On instagram.com, choose Create, then Live, and copy both the stream URL and the stream key; they change every time."),
+            keyHint: "在 instagram.com 中选择“创建”→“直播”，复制直播地址和直播密钥；两者每次都会变化。"),
     ]
 
     /// Any other server: the user enters the address and the key. It may be plain `rtmp://`
     /// (owner, 2026-11-20), which the setup page and the go-live confirmation flag as unencrypted.
     static let custom = StreamServicePreset(
-        id: "custom", displayName: "Custom server",
+        id: "custom", displayName: "自定义服务器",
         serverURL: nil, requiresServerEntry: true,
         maxVideoBitrateBps: nil, aspect: .landscape16x9,
-        keyHint: "Your streaming service shows the server address and stream key together; paste both. "
-            + "For TikTok LIVE, copy the server URL and stream key TikTok shows for streaming software.",
+        keyHint: "直播平台会同时显示服务器地址和直播密钥，请将两者分别粘贴。 "
+            + "TikTok LIVE 请复制其“直播软件”页面显示的服务器地址和直播密钥。",
         allowsPlainRTMP: true)
 }

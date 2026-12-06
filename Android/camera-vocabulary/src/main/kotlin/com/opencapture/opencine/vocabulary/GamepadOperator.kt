@@ -59,8 +59,8 @@ object GamepadOperatorMap {
 
 /** Controls Gimbal joystick. Default Left. The other analog stick must not drive. */
 enum class GamepadGimbalStick(val raw: String, val label: String) {
-    LEFT("left", "Left"),
-    RIGHT("right", "Right"),
+    LEFT("left", "左"),
+    RIGHT("right", "右"),
     ;
 
     fun axes(leftX: Float, leftY: Float, rightX: Float, rightY: Float): Pair<Float, Float> =
@@ -73,7 +73,7 @@ enum class GamepadGimbalStick(val raw: String, val label: String) {
             if (raw.equals(RIGHT.raw, ignoreCase = true)) RIGHT else LEFT
 
         fun fromLabel(label: String): GamepadGimbalStick =
-            if (label == RIGHT.label) RIGHT else LEFT
+            if (label == RIGHT.label || label == "Right") RIGHT else LEFT
 
         fun restHeldMotion(
             previous: GamepadGimbalStick,

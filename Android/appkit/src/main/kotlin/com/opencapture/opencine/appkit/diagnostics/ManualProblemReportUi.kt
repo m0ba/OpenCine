@@ -68,7 +68,7 @@ private val ChromeShape = RoundedCornerShape(12.dp)
 /** The Settings support card's report status, or null while this phone holds no report. */
 public val ManualProblemReportSnapshot.settingsStatus: MonitorReportStatus?
     get() = if (delivery == ManualProblemReportDelivery.IDLE) null else
-        MonitorReportStatus(statusLabel, detail ?: "This phone keeps one report until Sentry accepts it or you discard it.", eventId)
+        MonitorReportStatus(statusLabel, detail ?: "此手机只保留一份报告，直到 Sentry 接收或你选择舍弃。", eventId)
 
 @Composable
 private fun Modifier.settingsClickable(role: Role, onClick: () -> Unit): Modifier =
@@ -148,7 +148,7 @@ public fun ManualProblemReportDialog(
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Exception) {
-            error = "Couldn’t prepare technical details. You can still send your description."
+            error = "无法准备技术信息；你仍可发送文字描述。"
             includeTech = false
         }
     }
@@ -174,21 +174,21 @@ public fun ManualProblemReportDialog(
                                         prepared += ManualImageDraft(result.jpeg, bitmap)
                                     } else {
                                         rejected =
-                                            "Couldn't open this image. Please choose another photo or screenshot."
+                                            "无法打开此图片，请选择其他照片或截图。"
                                     }
                                 }
                                 ManualReportImageNormalizer.Result.Unreadable ->
                                     rejected =
-                                        "Couldn't open this image. Please choose another photo or screenshot."
+                                        "无法打开此图片，请选择其他照片或截图。"
                                 ManualReportImageNormalizer.Result.TooLarge ->
-                                    rejected = "This image is too large to attach. Please choose a smaller image."
+                                    rejected = "此图片过大，无法附加，请选择更小的图片。"
                             }
                         }
                     }
                     val accepted = ManualReportImages.accept(images.map { it.jpeg } + prepared.map { it.jpeg })
                     if (accepted == null) {
                         prepared.forEach { if (!it.preview.isRecycled) it.preview.recycle() }
-                        error = "You can attach up to three photos, 1 MB each and 3 MB total."
+                        error = "最多可附加三张照片，每张不超过 1 MB，总计不超过 3 MB。"
                     } else {
                         images = images + prepared
                         adopted = true
@@ -197,7 +197,7 @@ public fun ManualProblemReportDialog(
                 } catch (cancelled: CancellationException) {
                     throw cancelled
                 } catch (_: Exception) {
-                    error = "Couldn’t prepare this image. Please choose another photo or screenshot."
+                    error = "无法处理此图片，请选择其他照片或截图。"
                 } finally {
                     if (!adopted) prepared.forEach { if (!it.preview.isRecycled) it.preview.recycle() }
                     preparingImages = false
@@ -330,7 +330,7 @@ public fun ManualProblemReportDialog(
                 )
                 if (remainingSlots > 0) {
                     SettingsActionPill(
-                        "Add photos or screenshots",
+                        "添加照片或截图",
                         enabled = !preparingImages,
                     ) {
                         val request = PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
@@ -361,7 +361,7 @@ public fun ManualProblemReportDialog(
                             contentScale = ContentScale.Fit,
                         )
                         SettingsActionPill(
-                            "Remove",
+                            "移除",
                             tint = MonitorPalette.recording,
                             background = MonitorPalette.recording.copy(alpha = 0.15f),
                             enabled = !preparingImages,
@@ -392,10 +392,10 @@ public fun ManualProblemReportDialog(
                 }
                 SettingsActionPill("取消", tint = MonitorPalette.muted, background = MonitorPalette.faint.copy(alpha = 0.2f), onClick = onClose)
                 if (report.allowsNewSubmit) {
-                    SettingsActionPill("Send report", enabled = !sendBlocked) {
+                    SettingsActionPill("发送报告", enabled = !sendBlocked) {
                         if (sendBlocked) return@SettingsActionPill
                         if (includeTech && !previewReady) {
-                            error = "Technical details are not ready. Wait, or turn them off to send your description."
+                            error = "技术信息尚未准备好。请稍候，或关闭技术信息后只发送文字描述。"
                             return@SettingsActionPill
                         }
                         when (
@@ -413,17 +413,17 @@ public fun ManualProblemReportDialog(
                         ) {
                             ManualSubmitResult.QUEUED -> onClose()
                             ManualSubmitResult.INVALID ->
-                                error = "Add a description and check the optional email address."
+                                error = "请填写问题描述，并检查可选的回复邮箱。"
                             ManualSubmitResult.UNAVAILABLE ->
-                                error = "This build cannot send a report."
+                                error = "此版本无法发送报告。"
                             ManualSubmitResult.STORAGE_ERROR ->
-                                error = "Could not save this report. Your text is still here; please try again."
+                                error = "无法保存报告。你输入的内容仍保留，请重试。"
                             ManualSubmitResult.PENDING_EXISTS ->
-                                error = "A report is already waiting to send."
+                                error = "已有一份报告等待发送。"
                         }
                     }
                 } else if (report.allowsDiscard) {
-                    SettingsActionPill("Discard") {
+                    SettingsActionPill("舍弃") {
                         manualReport.discard()
                         onClose()
                     }

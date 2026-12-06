@@ -302,7 +302,7 @@ fun liveStreamControlLook(state: LiveStreamState): LiveStreamControlLook {
 
 /**
  * The Go live control with its one-line status, notice and warnings, end aligned so it hangs
- * under the monitor's status row (see `LiveStreamOverlayPlacement`). Idle it is a glass "Go live"
+ * under the monitor's status row (see `LiveStreamOverlayPlacement`). Idle it is a glass "开始直播"
  * capsule; live a red capsule with the elapsed time and a stop glyph (tapping asks the same stop
  * confirmation), with `1080p · 6 Mbps · good` under it. [onStart] runs after the start
  * confirmation (composition may ask for the microphone first); it defaults to [LiveStreamActions.goLive].

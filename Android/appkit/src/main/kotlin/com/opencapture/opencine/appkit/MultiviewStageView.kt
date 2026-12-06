@@ -199,7 +199,7 @@ public fun MultiviewStage(
         }
         if (!clean) {
             ChromeButton(
-                MonitorIcon.X, "Exit Multiview", Modifier.at(layout.sessionControls),
+                MonitorIcon.X, "退出多机位", Modifier.at(layout.sessionControls),
                 enabled = !busy && !groupBusy, feedback = actions.feedback, onClick = actions.close,
             )
             if (arrangement == MultiviewArrangement.CENTER_STAGE && readouts != null) {
@@ -321,10 +321,10 @@ private fun AssistPalette(
         }
     }
     fun title(tool: MultiviewTool) = when (tool) {
-        MultiviewTool.LUT -> if (services?.automaticLUT == false) "Toggle LUT for all cameras" else "Toggle Auto LUT for all cameras"
-        MultiviewTool.FIT -> if (fill) "Fit feed in frame" else "Fill frame with feed"
-        MultiviewTool.LAYOUT -> if (grid) "Show Focused stage" else "Show Grid"
-        MultiviewTool.CAMERA -> "Camera settings"
+        MultiviewTool.LUT -> if (services?.automaticLUT == false) "为所有相机切换 LUT" else "为所有相机切换自动 LUT"
+        MultiviewTool.FIT -> if (fill) "使画面适应画幅" else "用画面填满画幅"
+        MultiviewTool.LAYOUT -> if (grid) "显示主画面视图" else "显示网格"
+        MultiviewTool.CAMERA -> "相机设置"
     }
     fun isOn(tool: MultiviewTool) = tool == MultiviewTool.LUT && lut
     fun isAvailable(tool: MultiviewTool) = (tool != MultiviewTool.LUT && tool != MultiviewTool.CAMERA) || cameras
@@ -379,7 +379,7 @@ private fun AssistPalette(
                         .testTag(identifier(tool))
                         .semantics {
                             contentDescription = title(tool)
-                            if (tool == MultiviewTool.LUT) stateDescription = if (isOn(tool)) "On" else "Off"
+                            if (tool == MultiviewTool.LUT) stateDescription = if (isOn(tool)) "开" else "关"
                             role = Role.Button
                         }
                         .monitorChromeClickable(enabled = available, onClickFeedback = actions.feedback,
@@ -403,16 +403,16 @@ private fun AssistPalette(
             isOn = ::isOn,
             title = ::title, label = { tool -> when (tool) {
                 MultiviewTool.LUT -> "LUT"
-                MultiviewTool.FIT -> if (fill) "FILL" else "FIT"
-                MultiviewTool.LAYOUT -> if (grid) "FOCUS" else "GRID"
-                MultiviewTool.CAMERA -> "CAM"
+                MultiviewTool.FIT -> if (fill) "填充" else "适应"
+                MultiviewTool.LAYOUT -> if (grid) "主画面" else "网格"
+                MultiviewTool.CAMERA -> "相机"
             } },
             hasOptions = { it == MultiviewTool.LUT && services?.configureLUT != null }, onOptions = ::configure,
             isAvailable = ::isAvailable,
             accessibilityLabel = ::title,
             accessibilityIdentifier = ::identifier,
-            accessibilityValue = { if (it == MultiviewTool.LUT) { if (lut) "On" else "Off" } else null },
-            expansionAccessibilityName = "Multiview tools", expansionAccessibilityIdentifier = "multiview.tools.expand",
+            accessibilityValue = { if (it == MultiviewTool.LUT) { if (lut) "开" else "关" } else null },
+            expansionAccessibilityName = "多机位工具", expansionAccessibilityIdentifier = "multiview.tools.expand",
             cellSize = cell, maxExpandedHeight = maxExpandedHeight,
             idOf = { it.name }, usage = presentation.toolUsage, onUsageChange = { presentation.toolUsage = it },
             onToggle = ::toggle,
@@ -433,7 +433,7 @@ private fun DisplayButton(clean: Boolean, modifier: Modifier, feedback: () -> Un
         modifier.glass(ControlShape).monitorChromeClickable(onClickFeedback = feedback, onClick = onClick)
             .semantics {
                 contentDescription = "切换显示模式"
-                stateDescription = if (clean) "Clean" else "Live"
+                stateDescription = if (clean) "纯净" else "实时"
                 role = Role.Button
             },
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -504,7 +504,7 @@ private fun RecordAllButton(
                 }
             }
             .semantics {
-                contentDescription = if (recording) "Stop all recording" else "Record all"
+                contentDescription = if (recording) "停止全部录制" else "全部录制"
                 if (refusal != null) stateDescription = refusal
                 role = Role.Button
             }.testTag("multiview.recordAll"),
@@ -533,13 +533,13 @@ public fun MultiviewRecordConfirmation(
                     .padding(18.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Text(prompt ?: if (stopping) "Stop recording?" else "Start recording?", color = MonitorPalette.text,
+                Text(prompt ?: if (stopping) "停止录制？" else "开始录制？", color = MonitorPalette.text,
                     style = MonitorTypography.text(16f, FontWeight.SemiBold))
-                (single ?: "All connected cameras".takeIf { prompt == null })?.let {
+                (single ?: "所有已连接相机".takeIf { prompt == null })?.let {
                     Text(it, color = MonitorPalette.muted, style = MonitorTypography.text(13f))
                 }
                 TextButton(onClick = onConfirm, modifier = Modifier.fillMaxWidth()) {
-                    Text(if (stopping) "Stop" else "Start",
+                    Text(if (stopping) "停止" else "开始",
                         color = if (stopping) MonitorPalette.recording else MonitorPalette.accent)
                 }
                 TextButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth()) {
@@ -592,7 +592,7 @@ private fun TileView(
                     )
                 }.semantics {
                     contentDescription = "选择相机 ${MultiviewTile.letter(index)}：${tile.name}"
-                    stateDescription = if (focused) "Selected" else "Not selected"
+                    stateDescription = if (focused) "已选择" else "未选择"
                     role = Role.Button
                     if (enabled) onClick { actions.select(index); true }
                 },
@@ -924,8 +924,8 @@ private fun BatteryPill(percent: Int?, bars: Int?, barCount: Int) {
     Row(
         Modifier.size(40.dp, 20.dp).glass(RoundedCornerShape(7.dp)).padding(horizontal = 6.dp)
             .semantics {
-                contentDescription = bars?.let { "Camera battery $it of $barCount bars" }
-                    ?: percent?.let { "Camera battery $it percent" } ?: "Camera battery unavailable"
+                contentDescription = bars?.let { "相机电量 $it/$barCount 格" }
+                    ?: percent?.let { "相机电量 $it%" } ?: "相机电量不可用"
             },
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -946,7 +946,7 @@ public fun MultiviewCameraPicker(
     rows: List<MultiviewPickerRow>,
     onCancel: () -> Unit,
     onPick: (String) -> Unit,
-    searching: String = "Looking for nearby cameras…",
+    searching: String = "正在查找附近相机…",
     empty: String? = null,
     footer: String? = null,
     feedback: () -> Unit = {},

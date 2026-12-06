@@ -440,7 +440,7 @@ internal fun AssistRows(model: OperatorSetupModel, state: OperatorSetupState, ap
 
     MonitorExposureMeterSettings(
         isOn = assist.evMeter,
-        help = "Show the camera's exposure meter at the picture's left edge in DISP 1. Auto and Manual use the camera reading without changing exposure settings.",
+        help = "在 DISP 1 画面左侧显示相机测光表。自动和手动模式只读取相机测光值，不改变曝光设置。",
         onToggle = { assist.toggle(MonitorAssistTool.EV) },
     )
 
@@ -449,14 +449,14 @@ internal fun AssistRows(model: OperatorSetupModel, state: OperatorSetupState, ap
         assist.selectDesqueezePreset(MonitorDesqueezePreset.X133)
         assist.updateDesqueezeDirection(MonitorDesqueezeDirection.HORIZONTAL)
     }) {
-        MonitorSettingsSwitchInlineRow("Enabled", isOn = assist.desqueeze, showTopDivider = false) {
+        MonitorSettingsSwitchInlineRow("启用", isOn = assist.desqueeze, showTopDivider = false) {
             assist.toggle(MonitorAssistTool.DESQ)
         }
         DesqueezeOptions(assist)
     }
 
     MonitorSettingsRowCard(title = "LUT") {
-        MonitorSettingsInlineRow("Look", app.help.LUT_LOOK, showTopDivider = false) {
+        MonitorSettingsInlineRow("风格", app.help.LUT_LOOK, showTopDivider = false) {
             MonitorSettingsValueText(
                 lutLookLabel(
                     selection = model.lutSelection,
@@ -466,7 +466,7 @@ internal fun AssistRows(model: OperatorSetupModel, state: OperatorSetupState, ap
                 ),
             )
         }
-        MonitorSettingsInlineRow("Choose look") {
+        MonitorSettingsInlineRow("选择风格") {
             MonitorSettingsActionPill(title = "打开", minimumTouchTarget = false, onClick = onOpenLut)
         }
     }
@@ -508,9 +508,9 @@ private fun FalseColorAssistCard(assist: MonitorAssistState, help: OperatorHelpC
         title = "假色",
         onReset = reset,
     ) {
-        MonitorSettingsInlineRow("Scale", help.FALSE_COLOR_SCALE, showTopDivider = false, stacked = true) {
+        MonitorSettingsInlineRow("标尺", help.FALSE_COLOR_SCALE, showTopDivider = false, stacked = true) {
             MonitorSettingsSegmented(
-                options = listOf("CineStop", "Video", "IRE", "Limits"),
+                options = listOf("电影档", "视频", "IRE", "限幅"),
                 selected = assist.falseColorScale.menuLabel,
             ) { label -> assist.setFalseColor(scale = MonitorFalseColorSelection.fromMenuLabel(label)); changed() }
         }
@@ -568,13 +568,13 @@ private fun PeakingAssistCard(assist: MonitorAssistState, help: OperatorHelpCopy
         title = "峰值对焦",
         onReset = reset,
     ) {
-        MonitorSettingsInlineRow("Sensitivity", help.PEAKING_SENSITIVITY, showTopDivider = false, stacked = true) {
+        MonitorSettingsInlineRow("灵敏度", help.PEAKING_SENSITIVITY, showTopDivider = false, stacked = true) {
             MonitorSettingsSegmented(
                 options = MonitorPeakingSense.entries.map { it.label },
                 selected = assist.peakingSensitivity.label,
             ) { label -> assist.setPeaking(sense = MonitorPeakingSense.fromPersisted(label)); changed() }
         }
-        MonitorSettingsInlineRow("Color", help.PEAKING_COLOR, stacked = true) {
+        MonitorSettingsInlineRow("颜色", help.PEAKING_COLOR, stacked = true) {
             MonitorSettingsColorDots(dots = host.peakingColors, selectedName = assist.peakingColor.label) { name ->
                 assist.setPeaking(color = MonitorPeakingColor.fromPersisted(name)); changed()
             }
@@ -589,7 +589,7 @@ private fun ZebraAssistCard(assist: MonitorAssistState, help: OperatorHelpCopy, 
         title = "斑马纹",
         onReset = reset,
     ) {
-        MonitorSettingsInlineRow("Units", help.ZEBRA_UNITS, showTopDivider = false, stacked = true) {
+        MonitorSettingsInlineRow("单位", help.ZEBRA_UNITS, showTopDivider = false, stacked = true) {
             MonitorSettingsSegmented(options = listOf("0-255", "IRE"), selected = assist.zebraUnit.editorLabel) { label ->
                 assist.updateZebraUnit(MonitorZebraUnit.fromEditorLabel(label)); changed()
             }
@@ -659,12 +659,12 @@ private fun WaveformAssistCard(assist: MonitorAssistState, help: OperatorHelpCop
         title = "波形",
         onReset = reset,
     ) {
-        MonitorSettingsInlineRow("Mode", showTopDivider = false, stacked = true) {
+        MonitorSettingsInlineRow("模式", showTopDivider = false, stacked = true) {
             MonitorSettingsSegmented(options = MonitorWaveformMode.entries.map { it.label }, selected = assist.waveMode.label) { label ->
                 assist.setWaveform(mode = MonitorWaveformMode.fromPersisted(label)); changed()
             }
         }
-        MonitorSettingsInlineRow("Brightness", help.WAVEFORM_BRIGHTNESS, stacked = true) {
+        MonitorSettingsInlineRow("亮度", help.WAVEFORM_BRIGHTNESS, stacked = true) {
             MonitorSettingsPercentSlider(value = assist.waveBrightness, range = 0..200) { assist.setWaveform(brightness = it); changed() }
         }
         ScopeGuideRows(assist.waveGuides) { assist.setWaveform(guides = it); changed() }
@@ -677,12 +677,12 @@ private fun ParadeAssistCard(assist: MonitorAssistState, help: OperatorHelpCopy,
         title = "RGB 波形",
         onReset = reset,
     ) {
-        MonitorSettingsInlineRow("Mode", showTopDivider = false, stacked = true) {
+        MonitorSettingsInlineRow("模式", showTopDivider = false, stacked = true) {
             MonitorSettingsSegmented(options = MonitorParadeMode.entries.map { it.label }, selected = assist.paradeMode.label) { label ->
                 assist.setParade(mode = MonitorParadeMode.fromPersisted(label)); changed()
             }
         }
-        MonitorSettingsInlineRow("Brightness", help.PARADE_BRIGHTNESS, stacked = true) {
+        MonitorSettingsInlineRow("亮度", help.PARADE_BRIGHTNESS, stacked = true) {
             MonitorSettingsPercentSlider(value = assist.paradeBrightness, range = 0..200) { assist.setParade(brightness = it); changed() }
         }
         ScopeGuideRows(assist.paradeGuides) { assist.setParade(guides = it); changed() }
@@ -714,12 +714,12 @@ private fun VectorscopeAssistCard(assist: MonitorAssistState, help: OperatorHelp
         title = "矢量示波器",
         onReset = reset,
     ) {
-        MonitorSettingsInlineRow("Trace Zoom", help.VECTORSCOPE_ZOOM, showTopDivider = false, stacked = true) {
+        MonitorSettingsInlineRow("轨迹缩放", help.VECTORSCOPE_ZOOM, showTopDivider = false, stacked = true) {
             MonitorSettingsSegmented(options = MonitorVectorscopeZoom.entries.map { it.label }, selected = assist.vectorZoom.label) { label ->
                 assist.setVectorscope(zoom = MonitorVectorscopeZoom.fromPersisted(label)); changed()
             }
         }
-        MonitorSettingsInlineRow("Brightness", help.VECTORSCOPE_BRIGHTNESS, stacked = true) {
+        MonitorSettingsInlineRow("亮度", help.VECTORSCOPE_BRIGHTNESS, stacked = true) {
             MonitorSettingsPercentSlider(value = assist.vectorBrightness, range = 0..200) { assist.setVectorscope(brightness = it); changed() }
         }
     }
@@ -747,9 +747,9 @@ private fun CrushClipControl(selected: MonitorCrushClipCompensation, onSelect: (
 
 @Composable
 private fun ScopeGuideRows(guides: MonitorScopeGuides, onChange: (MonitorScopeGuides) -> Unit) {
-    MonitorSettingsSwitchInlineRow("Safe Border Clip", isOn = guides.clip, stacked = true) { onChange(guides.copy(clip = !guides.clip)) }
-    MonitorSettingsSwitchInlineRow("Safe Border Crush", isOn = guides.crush, stacked = true) { onChange(guides.copy(crush = !guides.crush)) }
-    MonitorSettingsSwitchInlineRow("Middle Gray", isOn = guides.middle, stacked = true) { onChange(guides.copy(middle = !guides.middle)) }
+    MonitorSettingsSwitchInlineRow("安全边界裁切", isOn = guides.clip, stacked = true) { onChange(guides.copy(clip = !guides.clip)) }
+    MonitorSettingsSwitchInlineRow("安全边界压缩", isOn = guides.crush, stacked = true) { onChange(guides.copy(crush = !guides.crush)) }
+    MonitorSettingsSwitchInlineRow("中灰参考", isOn = guides.middle, stacked = true) { onChange(guides.copy(middle = !guides.middle)) }
 }
 
 // Display: main's rows.

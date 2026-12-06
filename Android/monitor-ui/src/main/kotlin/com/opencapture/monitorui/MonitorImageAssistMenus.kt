@@ -35,11 +35,11 @@ class MonitorFalseColorReadChoice(val read709: Boolean, val onChange: (Boolean) 
 fun MonitorPeakingMenu(sensitivity: MonitorPeakingSense, color: MonitorPeakingColor,
     colors: List<MonitorSettingsColorDot>, sensitivityHelp: String, colorHelp: String,
     onSensitivity: (MonitorPeakingSense) -> Unit, onColor: (MonitorPeakingColor) -> Unit) {
-    MonitorSettingsInlineRow("Sensitivity", help = sensitivityHelp, showTopDivider = false, stacked = true) {
+    MonitorSettingsInlineRow("灵敏度", help = sensitivityHelp, showTopDivider = false, stacked = true) {
         MonitorSettingsChoices(MonitorPeakingSense.entries, sensitivity, accentSelection = true,
             title = { it.label }, onSelect = onSensitivity)
     }
-    MonitorSettingsInlineRow("Color", help = colorHelp, stacked = true) {
+    MonitorSettingsInlineRow("颜色", help = colorHelp, stacked = true) {
         MonitorSettingsColorDots(colors, color.label) { onColor(MonitorPeakingColor.fromPersisted(it)) }
     }
 }
@@ -61,21 +61,21 @@ fun <Scale> MonitorFalseColorMenu(scales: List<Scale>, scale: Scale, onScale: (S
     title: (Scale) -> String, readChoice: MonitorFalseColorReadChoice?,
     reference: MonitorFalseColorReferenceValues?, referenceEnabled: Boolean,
     onReferenceEnabled: (Boolean) -> Unit, scaleHelp: String, readHelp: String, referenceHelp: String) {
-    MonitorSettingsInlineRow("Scale", help = scaleHelp, showTopDivider = false, stacked = true) {
+    MonitorSettingsInlineRow("标尺", help = scaleHelp, showTopDivider = false, stacked = true) {
         MonitorSettingsChoices(scales, scale, accentSelection = true, title = title, onSelect = onScale)
     }
     if (readChoice != null) {
-        MonitorSettingsInlineRow("Read", help = readHelp, stacked = true) {
+        MonitorSettingsInlineRow("读取", help = readHelp, stacked = true) {
             MonitorSettingsChoices(listOf(false, true), readChoice.read709, accentSelection = true,
                 title = { if (it) "709" else "LOG" }, onSelect = readChoice.onChange)
         }
     }
     if (reference != null) {
-        Text("REFERENCE KEY", style = MonitorTypography.text(8f, FontWeight.Medium).copy(letterSpacing = 1.sp),
+        Text("参考图例", style = MonitorTypography.text(8f, FontWeight.Medium).copy(letterSpacing = 1.sp),
             color = MonitorPalette.faint, modifier = Modifier.padding(top = 10.dp, bottom = 6.dp))
         MonitorFalseColorReference(reference, Modifier.fillMaxWidth().height(52.dp).testTag("monitor.false-color.reference"))
     }
-    MonitorSettingsSwitchInlineRow("Reference Display", isOn = referenceEnabled, help = referenceHelp,
+    MonitorSettingsSwitchInlineRow("参考图例显示", isOn = referenceEnabled, help = referenceHelp,
         stacked = false) { onReferenceEnabled(!referenceEnabled) }
 }
 
@@ -185,7 +185,7 @@ private fun zebraZone(title: String, help: String, values: MonitorZebraZone) {
     val editable = values.enabled || values.allowsEditingWhenOff
     MonitorSettingsSwitchInlineRow(title, isOn = values.enabled, help = help, stacked = false, onToggle = values.onEnabled)
     Column(Modifier.padding(start = 14.dp).alpha(if (values.enabled) 1f else .35f)) {
-        MonitorSettingsInlineRow("Threshold", showTopDivider = false, stacked = true) {
+        MonitorSettingsInlineRow("阈值", showTopDivider = false, stacked = true) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 MonitorSlider(values.threshold.toFloat(), 0f..values.maximum.toFloat(),
                     Modifier.weight(1f).semantics { contentDescription = "$title threshold" },
@@ -194,7 +194,7 @@ private fun zebraZone(title: String, help: String, values: MonitorZebraZone) {
                     color = MonitorPalette.text, modifier = Modifier.width(34.dp))
             }
         }
-        MonitorSettingsInlineRow("Color", showTopDivider = false, stacked = true) {
+        MonitorSettingsInlineRow("颜色", showTopDivider = false, stacked = true) {
             MonitorSettingsColorDots(values.colors, values.paint.label, enabled = editable) {
                 values.onPaint(MonitorZebraPaint.fromPersisted(it))
             }

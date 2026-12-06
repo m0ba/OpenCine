@@ -60,13 +60,13 @@ public enum class MonitorSettingsTab(
     public val title: String, public val subtitle: String, public val pill: String, public val rail: String,
 ) {
     LINK("链路", "连接状态与链路行为。", "实时", "连接"),
-    WATCH("手表遥控", "手表取景与拍照/录制控制。", "WATCH", "手表遥控"),
-    SHARING("分享", "即将推出。", "SHARE", "即将推出"),
-    ASSIST("监看辅助", "实时工具行为。", "ASSIST", "示波器与叠加"),
-    CONTROLS("控制", "触摸与安全。", "TOUCH", "拨盘与安全"),
-    DISPLAY("显示", "实时界面按钮与界面元素。", "VISIBILITY", "实时界面"),
-    STORAGE("存储", "本地缓存与集成。", "DATA", "缓存与账号"),
-    SYSTEM("系统", "应用级行为。", "APP", "应用行为"),
+    WATCH("手表遥控", "手表取景与拍照/录制控制。", "手表", "手表遥控"),
+    SHARING("分享", "即将推出。", "分享", "即将推出"),
+    ASSIST("监看辅助", "实时工具行为。", "辅助", "示波器与叠加"),
+    CONTROLS("控制", "触摸与安全。", "触控", "拨盘与安全"),
+    DISPLAY("显示", "实时界面按钮与界面元素。", "显示", "实时界面"),
+    STORAGE("存储", "本地缓存与集成。", "存储", "缓存与账号"),
+    SYSTEM("系统", "应用级行为。", "系统", "应用行为"),
 }
 
 /** Actual operator page navigation, session actions and content scroll ownership. */
