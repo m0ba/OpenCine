@@ -289,7 +289,7 @@ fun MonitorZoomRuler(initial: Double, maximum: Double, onChange: (Double) -> Uni
                 Box(Modifier.width((m.LABEL_GUTTER + m.RULER_WIDTH).dp).height(rulerHeight.dp)
                     .testTag("monitor.zoom.dial")
                     .semantics {
-                        contentDescription = "Zoom"
+                        contentDescription = "变焦"
                         stateDescription = listOf(MonitorZoomRulerScale.readout(shown), caption(shown))
                             .filter { it.isNotEmpty() }.joinToString(", ")
                         val steps = ((scale.maximum - scale.minimum) / MonitorZoomRulerScale.STEP).let {
@@ -397,7 +397,7 @@ private fun BoxScope.MonitorZoomRampFallback(presets: MonitorZoomPresetControls,
         .pointerInput(Unit) { detectTapGestures { } }
         .testTag("monitor.zoom.ramp.panel")
         .padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text("PRESET RAMP  $current", style = MonitorTypography.text(9f, FontWeight.SemiBold), maxLines = 1)
+        Text("预设变焦渐变  $current", style = MonitorTypography.text(9f, FontWeight.SemiBold), maxLines = 1)
         MonitorValueDrum(options, current, onDetent = onDetent) { label ->
             options.indexOf(label).takeIf { it >= 0 }?.let { presets.onRamp(MonitorZoomPresets.RAMP_CHOICES[it]) }
         }

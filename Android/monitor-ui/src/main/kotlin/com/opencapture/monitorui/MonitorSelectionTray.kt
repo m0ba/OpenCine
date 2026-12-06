@@ -64,7 +64,7 @@ fun MonitorSelectionTray(
         MonitorSelectionChip(MonitorIcon.X, MonitorMediaSelectionCopy.EXIT, tag = MonitorMediaSelectionCopy.EXIT_TAG,
             minimumTarget = 48f, onClickFeedback = onClickFeedback, onClick = onExit)
         // The count keeps its full width; on a narrow phone the actions scroll instead of cutting it.
-        Text("$count selected", color = MonitorPalette.text,
+        Text("已选择 $count 项", color = MonitorPalette.text,
             style = MonitorTypography.text(10.5f, FontWeight.SemiBold), maxLines = 1, softWrap = false)
         Box(Modifier.weight(1f).padding(start = 4.dp), contentAlignment = Alignment.CenterEnd) {
             Row(Modifier.horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically,

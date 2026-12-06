@@ -301,7 +301,7 @@ fun MonitorCatalogHeader(title: String, subtitle: String, compact: Boolean, sort
                     )
                     .combinedClickable(role = Role.Button, onClick = onFilter)
                     .semantics {
-                        contentDescription = "Filter library"
+                        contentDescription = "筛选媒体库"
                         selected = filterActive
                     }
                     .padding(horizontal = 9.dp),
@@ -313,7 +313,7 @@ fun MonitorCatalogHeader(title: String, subtitle: String, compact: Boolean, sort
                     if (filterActive) MonitorPalette.text else MonitorPalette.muted,
                 )
                 Text(
-                    "Filter",
+                    "筛选",
                     style = MonitorTypography.text(10.5f, FontWeight.Medium),
                     color = if (filterActive) MonitorPalette.text else MonitorPalette.muted,
                 )
